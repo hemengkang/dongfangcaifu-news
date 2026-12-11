@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>2026年12月11日 星期五 · 15:00更新</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --text:#1a1a1a;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --header-bg:#0a1e3c;
+    --header-bg2:#0d2547;
+    --gold:#f5b942;
+    --up:#d92d20;
+    --down:#12805c;
+    --th-bg:#eef1f6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101418;
+      --text:#f2f4f7;
+      --muted:#9aa3af;
+      --line:#262c33;
+      --up:#ff6b5e;
+      --down:#3ecf8e;
+      --th-bg:#1c2531;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    padding-bottom:max(24px, env(safe-area-inset-bottom, 0px));
+  }
+  /* ---------- 首页：深色头部 ---------- */
+  .header{
+    background:linear-gradient(180deg, var(--header-bg2) 0%, var(--header-bg) 100%);
+    color:#fff;
+    padding:24px 20px 22px;
+  }
+  .header-inner{max-width:720px;margin:0 auto}
+  .date{
+    font-size:clamp(32px, 8.5vw, 50px);
+    font-weight:800;
+    line-height:1.2;
+  }
+  .date .weekday{color:var(--gold);font-size:.62em;font-weight:700;margin-left:8px;white-space:nowrap}
+  .meta{
+    margin-top:14px;
+    font-size:15px;
+    line-height:1.6;
+    color:#d6deee;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 20px;
+  }
+  .meta strong{color:#fff;font-weight:600}
+  /* ---------- 首页：白色区域，普通文字链接（不是按钮） ---------- */
+  .home-main{max-width:720px;margin:0 auto;padding:28px 20px 8px}
+  .plain-link{
+    display:inline-block;
+    padding:10px 0;
+    color:var(--text);
+    font-size:19px;
+    line-height:1.4;
+    text-decoration:underline;
+    text-underline-offset:5px;
+    text-decoration-thickness:1px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .plain-link:active{opacity:.6}
+  /* ---------- 要闻页：只列标题 ---------- */
+  .yaowen{max-width:720px;margin:0 auto;padding:20px 20px 8px}
+  .back-link{
+    display:inline-block;
+    padding:6px 0 10px;
+    color:var(--muted);
+    font-size:15px;
+    text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .back-link:active{opacity:.6}
+  .yaowen h1{
+    margin:4px 0 6px;
+    font-size:24px;
+    font-weight:800;
+    line-height:1.3;
+  }
+  .yaowen .sub{
+    margin:0 0 8px;
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .title-list{list-style:none;margin:0;padding:0}
+  .title-list li{border-bottom:1px solid var(--line)}
+  .title-list a{
+    display:block;
+    padding:15px 0;
+    color:var(--text);
+    font-size:17px;
+    line-height:1.55;
+    text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .title-list a:active{opacity:.6}
+  .title-list time{
+    display:block;
+    margin-top:4px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  /* ---------- 2027年重大事件页：三列表格（月份 / 日期 / 事件名称） ---------- */
+  .event-table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    margin-top:8px;
+  }
+  .event-table th,
+  .event-table td{
+    border:1px solid var(--line);
+    padding:10px 8px;
+    font-size:15px;
+    line-height:1.55;
+    vertical-align:top;
+    text-align:left;
+    overflow-wrap:break-word;
+  }
+  .event-table thead th{
+    background:var(--th-bg);
+    font-size:14px;
+    font-weight:700;
+    text-align:center;
+    padding:8px;
+  }
+  .event-table td.col-month{
+    font-weight:700;
+    font-size:16px;
+    text-align:center;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .event-table td.col-date{font-variant-numeric:tabular-nums}
+  .event-table td.col-date .note{
+    display:block;
+    margin-top:2px;
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  /* ---------- A股涨停板分析页：五列表格（连板数量 / 股票名称 / 最初涨停时间 / 有无打开涨停板 / 涨停所属板块） ---------- */
+  .zt-table td.col-lb{
+    font-weight:700;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .zt-table td.col-time{
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .zt-table td.col-open{text-align:center;white-space:nowrap}
+  /* ---------- A股涨停板分析页：第二个表格，按板块分类（板块 / 连板数 / 股票名称和代码 / 涨停时间） ---------- */
+  .zt2-table td.col-board{
+    font-weight:700;
+    text-align:center;
+    vertical-align:middle;
+  }
+  .zt2-table td.col-stock{overflow-wrap:break-word}
+  /* ---------- A股涨停板分析页：第三个表格，明日继续上涨潜力 Top 10（排名 / 股票名称和代码 / 连板数 / 所属板块 / 判断理由） ---------- */
+  .zt3-table td.col-rank{
+    font-weight:800;
+    font-size:17px;
+    text-align:center;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  .zt3-table tr.top td.col-rank{color:var(--up)}
+  .zt3-table td.col-reason{font-size:14px;line-height:1.6}
+  .zt3-note{
+    margin:12px 0 0;
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  /* ---------- 全球股市页：按地区分组列指数 ---------- */
+  .region{
+    margin:22px 0 4px;
+    font-size:19px;
+    font-weight:800;
+    line-height:1.3;
+  }
+  .idx-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:22px 10px;
+    margin-top:8px;
+  }
+  .idx-cell{text-align:center;min-width:0}
+  .idx-cell .c-name{font-size:15px;line-height:1.35}
+  .idx-cell .c-name small{display:block;font-size:12px;color:var(--muted);margin-bottom:1px}
+  .idx-cell .c-pts{
+    margin-top:4px;
+    font-size:clamp(17px, 5.4vw, 23px);
+    font-weight:800;
+    line-height:1.2;
+    font-variant-numeric:tabular-nums;
+  }
+  .idx-cell .c-chg{
+    margin-top:3px;
+    font-size:clamp(11px, 3.3vw, 13px);
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .idx-cell.up .c-pts, .idx-cell.up .c-chg{color:var(--up)}
+  .idx-cell.down .c-pts, .idx-cell.down .c-chg{color:var(--down)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+  <!-- 首页 -->
+  <div id="view-home">
+    <header class="header">
+      <div class="header-inner">
+        <div class="date">2026年12月11日<span class="weekday">星期五</span></div>
+        <div class="meta">
+          <span>更新时间：<strong>15:00</strong></span>
+          <span>下次更新时间：<strong>15:30</strong></span>
+        </div>
+      </div>
+    </header>
+    <main class="home-main">
+      <a class="plain-link" href="#yaowen">东方财富网要闻</a><br>
+      <a class="plain-link" href="#quanqiu">全球新闻</a><br>
+      <a class="plain-link" href="#gushi">全球股市</a><br>
+      <a class="plain-link" href="#qihuo">期货情况</a><br>
+      <a class="plain-link" href="#shijian">2027年重大事件</a><br>
+      <a class="plain-link" href="#zhangting">A股涨停板分析</a>
+    </main>
+  </div>
+
+  <!-- 要闻页：只有标题，点标题打开东方财富原文看内容 -->
+  <div id="view-yaowen" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>东方财富网要闻</h1>
+      <p class="sub">2026年12月11日 · 15:00更新 · 点标题打开原文</p>
+            <ul class="title-list">
+        <li><a href="https://finance.eastmoney.com/a/202612113953408893.html" target="_blank" rel="noopener noreferrer">十余只宽基指数样本调整 多股尾盘竞价放量异动<time>12月11日 15:05</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953405711.html" target="_blank" rel="noopener noreferrer">习近平将赴美国出席二十国集团领导人峰会<time>12月11日 15:02</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953404649.html" target="_blank" rel="noopener noreferrer">A股三大指数集体收跌 大消费板块逆市走强<time>12月11日 15:00</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953380582.html" target="_blank" rel="noopener noreferrer">刚刚直线跳水！英伟达突传大消息<time>12月11日 14:05</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953363190.html" target="_blank" rel="noopener noreferrer">摩根大通：数据中心建设可能会暂缓 电力扩容却是板上钉钉<time>12月11日 13:29</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953335270.html" target="_blank" rel="noopener noreferrer">人民日报：国产算力 撑起中国AI下一程<time>12月11日 12:26</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953332067.html" target="_blank" rel="noopener noreferrer">临近午盘再爆量！本月近450亿元资金借道“抄底”<time>12月11日 12:16</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953328185.html" target="_blank" rel="noopener noreferrer">卖方解读中央经济工作会议六大看点：再提降准降息 稳市机制受关注<time>12月11日 12:01</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953327072.html" target="_blank" rel="noopener noreferrer">全球股市为何全线溃退？三大利空是关键“幕后黑手”！<time>12月11日 11:45</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953326369.html" target="_blank" rel="noopener noreferrer">突然逆市拉升！3分钟涨停！电力板块集体异动<time>12月11日 11:42</time></a></li>
+      </ul>
+    </main>
+  </div>
+
+  <!-- 全球新闻页：只有标题，近24小时，点标题打开原文看内容 -->
+  <div id="view-quanqiu" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>全球新闻</h1>
+      <p class="sub">2026年12月11日 · 15:00更新 · 近24小时 · 点标题打开原文</p>
+      <ul class="title-list">
+        <li><a href="https://www.reuters.com/markets/asia/institutional-investors-push-incred-holdings-ipo-past-line-final-day-2026-12-11/" target="_blank" rel="noopener noreferrer">机构投资者推动InCred Holdings IPO在最后一天获足额认购<time>12月11日 14:54</time></a></li>
+        <li><a href="https://www.reuters.com/world/asia-pacific/temasek-universal-music-group-launch-800-million-venture-invest-chinese-music-2026-12-11/" target="_blank" rel="noopener noreferrer">淡马锡与环球音乐集团斥资8亿美元投资华语音乐版权<time>12月11日 14:14</time></a></li>
+        <li><a href="https://www.reuters.com/world/india/indias-tata-motors-hike-prices-by-up-2-january-1-2026-12-11/" target="_blank" rel="noopener noreferrer">印度塔塔汽车明年1月1日起最高提价2%<time>12月11日 14:08</time></a></li>
+        <li><a href="https://www.reuters.com/world/asia-pacific/malaysia-says-us-blacklisted-msfusion-has-no-approval-operate-data-centres-2026-12-11/" target="_blank" rel="noopener noreferrer">马来西亚称遭美列入黑名单的MSFusion未获准运营数据中心<time>12月11日 13:41</time></a></li>
+        <li><a href="https://www.reuters.com/commentary/breakingviews/chinas-vc-push-ups-stakes-deepseek-ipo-2026-12-11/" target="_blank" rel="noopener noreferrer">中国风投加码推高DeepSeek IPO赌注<time>12月11日 12:37</time></a></li>
+        <li><a href="https://www.reuters.com/world/asia-pacific/myanmars-opium-poppy-cultivation-hits-21-year-high-2026-12-11/" target="_blank" rel="noopener noreferrer">缅甸罂粟种植面积创21年新高<time>12月11日 12:21</time></a></li>
+        <li><a href="https://www.reuters.com/world/middle-east/netanyahu-may-face-october-7-reckoning-eisenkot-lines-up-state-probe-2026-12-11/" target="_blank" rel="noopener noreferrer">内塔尼亚胡或面临10月7日事件清算，艾森科特筹备成立国家调查委员会<time>12月11日 12:05</time></a></li>
+        <li><a href="https://www.reuters.com/markets/commodities/japan-core-inflation-seen-above-boj-price-target-third-month-2026-12-11/" target="_blank" rel="noopener noreferrer">日本核心通胀料连续第三个月高于央行目标：路透调查<time>12月11日 11:38</time></a></li>
+        <li><a href="https://www.reuters.com/world/asia-pacific/thailands-prime-minister-wins-parliamentary-no-confidence-vote-2026-12-11/" target="_blank" rel="noopener noreferrer">泰国总理赢得议会不信任投票<time>12月11日 11:16</time></a></li>
+        <li><a href="https://www.reuters.com/world/india/gold-heads-weekly-loss-firm-dollar-fed-tightening-outlook-2026-12-11/" target="_blank" rel="noopener noreferrer">美元坚挺、美联储料继续收紧，金价料创周线跌幅<time>12月11日 11:16</time></a></li>
+      </ul>
+    </main>
+  </div>
+
+  <!-- 全球股市页：按欧洲 / 美洲 / 亚洲分组，12月10日收盘 -->
+  <div id="view-gushi" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>全球股市</h1>
+      <p class="sub">2026年12月11日 · 15:00更新 · 以下为2026年12月10日（星期四）收盘；日本日经225、韩国KOSPI、台湾加权指数及中国大陆指数为12月11日（星期五）收盘</p>
+
+      <h2 class="region">欧洲</h2>
+      <div class="idx-grid">
+        <div class="idx-cell down"><div class="c-name"><small>英国</small>富时100</div><div class="c-pts">10877.32</div><div class="c-chg">-100.85&nbsp; -0.92%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>德国</small>DAX 30</div><div class="c-pts">25605.05</div><div class="c-chg">-370.21&nbsp; -1.43%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>法国</small>CAC 40</div><div class="c-pts">8260.81</div><div class="c-chg">-114.97&nbsp; -1.37%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>西班牙</small>IBEX 35</div><div class="c-pts">19242.70</div><div class="c-chg">-224.50&nbsp; -1.15%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>葡萄牙</small>PSI 20</div><div class="c-pts">9594.55</div><div class="c-chg">-65.40&nbsp; -0.68%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>瑞典</small>OMX斯德哥尔摩30</div><div class="c-pts">3316.40</div><div class="c-chg">-45.88&nbsp; -1.36%</div></div>
+      </div>
+
+      <h2 class="region">美洲</h2>
+      <div class="idx-grid">
+        <div class="idx-cell down"><div class="c-name"><small>加拿大</small>S&amp;P/TSX综合</div><div class="c-pts">34845.65</div><div class="c-chg">-833.59&nbsp; -2.34%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>美国</small>道琼斯</div><div class="c-pts">49148.59</div><div class="c-chg">-1586.58&nbsp; -3.13%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>美国</small>标普500</div><div class="c-pts">7046.57</div><div class="c-chg">-211.50&nbsp; -2.91%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>美国</small>纳斯达克综合</div><div class="c-pts">23334.34</div><div class="c-chg">-729.04&nbsp; -3.03%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>美国</small>纳斯达克100</div><div class="c-pts">25980.12</div><div class="c-chg">-872.32&nbsp; -3.25%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>美国</small>罗素2000</div><div class="c-pts">2653.03</div><div class="c-chg">-81.83&nbsp; -2.99%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>美国</small>费城半导体</div><div class="c-pts">8794.95</div><div class="c-chg">-433.20&nbsp; -4.69%</div></div>
+      </div>
+
+      <h2 class="region">亚洲</h2>
+      <div class="idx-grid">
+        <div class="idx-cell down"><div class="c-name"><small>日本</small>日经225</div><div class="c-pts">57564.61</div><div class="c-chg">-2249.43&nbsp; -3.76%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>韩国</small>KOSPI</div><div class="c-pts">5064.32</div><div class="c-chg">-286.77&nbsp; -5.36%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>台湾</small>加权指数</div><div class="c-pts">36814.39</div><div class="c-chg">-2065.73&nbsp; -5.31%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>中国大陆</small>上证指数</div><div class="c-pts">3629.10</div><div class="c-chg">-23.61&nbsp; -0.65%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>中国大陆</small>深证成指</div><div class="c-pts">10684.36</div><div class="c-chg">-110.74&nbsp; -1.03%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>中国大陆</small>创业板指</div><div class="c-pts">2316.96</div><div class="c-chg">-22.35&nbsp; -0.96%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>中国大陆</small>科创50</div><div class="c-pts">1347.97</div><div class="c-chg">-39.17&nbsp; -2.82%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>中国大陆</small>北证50</div><div class="c-pts">810.76</div><div class="c-chg">-13.00&nbsp; -1.58%</div></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 期货情况页：近24小时涨跌，分涨得多 / 跌得多两组 -->
+  <div id="view-qihuo" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>期货情况</h1>
+      <p class="sub">2026年12月11日 · 06:00更新 · 近24小时 · 国内为12月10日收盘，国际为12月10日美市收盘</p>
+
+      <h2 class="region">涨得多</h2>
+      <div class="idx-grid">
+        <div class="idx-cell up"><div class="c-name"><small>国际 · 美元</small>天然气</div><div class="c-pts">4.024</div><div class="c-chg">+10.31%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国际 · 美分</small>小麦</div><div class="c-pts">566.25</div><div class="c-chg">+4.96%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国内 · 元/吨</small>多晶硅</div><div class="c-pts">33235</div><div class="c-chg">+3.39%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国内 · 元/吨</small>棕榈油</div><div class="c-pts">8900</div><div class="c-chg">+3.24%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国内 · 元/吨</small>瓶片</div><div class="c-pts">8126</div><div class="c-chg">+2.65%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国内 · 元/吨</small>聚丙烯</div><div class="c-pts">9389</div><div class="c-chg">+2.15%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国内 · 元/吨</small>豆油</div><div class="c-pts">8411</div><div class="c-chg">+2.04%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国际 · 美分</small>玉米</div><div class="c-pts">445.75</div><div class="c-chg">+1.48%</div></div>
+        <div class="idx-cell up"><div class="c-name"><small>国内 · 元/吨</small>丙烯</div><div class="c-pts">9110</div><div class="c-chg">+1.29%</div></div>
+      </div>
+
+      <h2 class="region">跌得多</h2>
+      <div class="idx-grid">
+        <div class="idx-cell down"><div class="c-name"><small>国际 · 美元/盎司</small>白银</div><div class="c-pts">43.84</div><div class="c-chg">-3.58%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国际 · 美元/盎司</small>黄金</div><div class="c-pts">3720.20</div><div class="c-chg">-2.15%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国内 · 元/吨</small>沪铝</div><div class="c-pts">19710</div><div class="c-chg">-1.65%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国内 · 元/吨</small>铸造铝</div><div class="c-pts">19375</div><div class="c-chg">-1.55%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国内 · 元/吨</small>PVC</div><div class="c-pts">4953</div><div class="c-chg">-1.41%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国内 · 元/吨</small>烧碱</div><div class="c-pts">1578</div><div class="c-chg">-1.19%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国际 · 美元/磅</small>铜</div><div class="c-pts">5.5275</div><div class="c-chg">-0.91%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国内 · 元/吨</small>螺纹钢</div><div class="c-pts">2995</div><div class="c-chg">-0.89%</div></div>
+        <div class="idx-cell down"><div class="c-name"><small>国内 · 元/吨</small>焦煤</div><div class="c-pts">1486</div><div class="c-chg">-0.80%</div></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 2027年重大事件页：国内 / 国外各一张三列表格（月份 / 日期 / 事件名称），按月份分组、日期从早到晚；时间未定的按上次时间参考排列并标注“未定” -->
+  <div id="view-shijian" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>2027年重大事件</h1>
+      <p class="sub">按月份分组、日期从早到晚排列 · 标“未定”的日期还没定，按上一次的时间作参考排位置</p>
+
+      <h2 class="region">国内事件</h2>
+      <table class="event-table">
+        <colgroup><col style="width:15%"><col style="width:33%"><col style="width:52%"></colgroup>
+        <thead>
+          <tr><th scope="col">月份</th><th scope="col">日期</th><th scope="col">事件名称</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-month" rowspan="8">1月</td><td class="col-date">1日<span class="note">放假1月1日–3日</span></td><td>节日 · 元旦</td></tr>
+          <tr><td class="col-date">1日–4月30日</td><td>A股上市公司2026年年报披露季（4月30日为披露截止日）</td></tr>
+          <tr><td class="col-date">未定<span class="note">每月公布：官方PMI在月末、CPI与PPI约9日、社融与新增贷款在月中旬</span></td><td>中国月度经济数据公布（PMI、CPI、PPI、社融、新增贷款）</td></tr>
+          <tr><td class="col-date">未定<span class="note">时间不预先公布，参考2026年节奏，全年均可能出台</span></td><td>央行降准、降息等重大货币政策操作窗口</td></tr>
+          <tr><td class="col-date">15日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：1月中下旬公布</span></td><td>中国2026年四季度及全年GDP、工业增加值、社会消费品零售、固定资产投资公布</td></tr>
+          <tr><td class="col-date">20日<span class="note">每月20日公布，遇节假日顺延，全年12次</span></td><td>中国LPR公布（1年期与5年期贷款市场报价利率）</td></tr>
+          <tr><td class="col-date">31日前</td><td>A股2026年年报业绩预告披露截止（多类公司强制预告）</td></tr>
+          <tr><td class="col-month" rowspan="3">2月</td><td class="col-date">6日<span class="note">放假2月5日–13日</span></td><td>节日 · 春节</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：2月中旬公布，调整于3月1日生效</span></td><td>MSCI指数2月季度审议结果公布（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">19日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-month" rowspan="6">3月</td><td class="col-date">未定<span class="note">参考上次：2026年3月4日政协开幕、3月5日人大开幕</span></td><td>全国两会（全国政协十四届五次会议、十四届全国人大五次会议）</td></tr>
+          <tr><td class="col-date">19日 星期五</td><td>股指期货交割日（季月合约）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：3月下旬举行</span></td><td>中国发展高层论坛（北京）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：3月下旬举行</span></td><td>博鳌亚洲论坛2027年年会（海南博鳌）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：3月调整生效</span></td><td>富时罗素指数调整生效（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：3月底召开</span></td><td>央行货币政策委员会第一季度例会</td></tr>
+          <tr><td class="col-month" rowspan="7">4月</td><td class="col-date">5日<span class="note">放假4月3日–5日</span></td><td>节日 · 清明节</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：4月中旬公布</span></td><td>中国一季度GDP公布</td></tr>
+          <tr><td class="col-date">15日–5月5日</td><td>广交会 · 中国进出口商品交易会春季（广州，进出口与外贸股）</td></tr>
+          <tr><td class="col-date">16日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考上届：2025年4月下旬，两年一届</span></td><td>上海国际车展（新能源汽车产业链）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：4月下旬召开</span></td><td>中央政治局会议，分析研究一季度经济形势</td></tr>
+          <tr><td class="col-date">30日前</td><td>A股2026年年报与2027年一季报披露截止</td></tr>
+          <tr><td class="col-month" rowspan="3">5月</td><td class="col-date">1日<span class="note">放假5月1日–5日</span></td><td>节日 · 劳动节</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：5月中旬公布，调整于6月1日生效</span></td><td>MSCI指数5月半年度审议结果公布（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">21日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-month" rowspan="7">6月</td><td class="col-date">未定<span class="note">参考上次：6月7日开考</span></td><td>全国高考 · 恢复高考50周年</td></tr>
+          <tr><td class="col-date">9日</td><td>节日 · 端午节</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：6月中旬举行，金融监管政策信号</span></td><td>陆家嘴论坛（上海）</td></tr>
+          <tr><td class="col-date">17日</td><td>中国第一颗氢弹爆炸成功60周年</td></tr>
+          <tr><td class="col-date">18日 星期五</td><td>股指期货交割日（季月合约）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：6月调整生效</span></td><td>富时罗素指数调整生效（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：6月底召开</span></td><td>央行货币政策委员会第二季度例会</td></tr>
+          <tr><td class="col-month" rowspan="7">7月</td><td class="col-date">1日</td><td>香港回归祖国30周年</td></tr>
+          <tr><td class="col-date">7日</td><td>全民族抗战爆发90周年</td></tr>
+          <tr><td class="col-date">15日前</td><td>A股半年报业绩预告披露（多类公司强制预告截止日）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：7月中旬公布</span></td><td>中国二季度GDP公布</td></tr>
+          <tr><td class="col-date">16日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：7月举行</span></td><td>世界人工智能大会（上海，AI与半导体产业链）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：7月下旬召开</span></td><td>中央政治局会议，分析研究上半年经济形势</td></tr>
+          <tr><td class="col-month" rowspan="4">8月</td><td class="col-date">1日</td><td>中国人民解放军建军100周年</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：8月中旬公布，调整于9月1日生效</span></td><td>MSCI指数8月季度审议结果公布（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">20日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-date">31日前</td><td>A股半年报披露截止</td></tr>
+          <tr><td class="col-month" rowspan="6">9月</td><td class="col-date">10日–19日</td><td>世界田径锦标赛（北京）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：9月举行</span></td><td>中国国际服务贸易交易会 · 服贸会（北京）</td></tr>
+          <tr><td class="col-date">15日</td><td>节日 · 中秋节</td></tr>
+          <tr><td class="col-date">17日 星期五</td><td>股指期货交割日（季月合约）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：9月调整生效</span></td><td>富时罗素指数调整生效（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：9月底召开</span></td><td>央行货币政策委员会第三季度例会</td></tr>
+          <tr><td class="col-month" rowspan="7">10月</td><td class="col-date">1日<span class="note">放假10月1日–7日</span></td><td>节日 · 国庆节</td></tr>
+          <tr><td class="col-date">15日–11月4日</td><td>广交会 · 中国进出口商品交易会秋季（广州，进出口与外贸股）</td></tr>
+          <tr><td class="col-date">15日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：10月中旬公布</span></td><td>中国三季度GDP公布</td></tr>
+          <tr><td class="col-date">未定<span class="note">2027年下半年召开，参考上次：2022年10月</span></td><td>中国共产党第二十一次全国代表大会（北京）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：10月下旬举行，金融政策信号</span></td><td>金融街论坛（北京）</td></tr>
+          <tr><td class="col-date">31日前</td><td>A股三季报披露截止</td></tr>
+          <tr><td class="col-month" rowspan="4">11月</td><td class="col-date">未定<span class="note">参考往届：11月上旬开幕</span></td><td>第十届中国国际进口博览会（上海）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：11月公布，调整于12月1日生效</span></td><td>MSCI指数11月半年度审议结果公布（A股纳入权重调整）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：11月举行</span></td><td>世界互联网大会乌镇峰会（数字经济与科技股）</td></tr>
+          <tr><td class="col-date">19日 星期五</td><td>股指期货交割日</td></tr>
+          <tr><td class="col-month" rowspan="5">12月</td><td class="col-date">未定<span class="note">参考往年：12月上旬召开，在中央经济工作会议之前</span></td><td>中央政治局会议，分析研究2028年经济工作</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考上次：2026年12月中旬召开，定调下一年经济工作</span></td><td>中央经济工作会议（北京）</td></tr>
+          <tr><td class="col-date">17日 星期五</td><td>股指期货交割日（季月合约）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：12月下旬召开</span></td><td>中央农村工作会议（农业政策与乡村振兴）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：12月底召开</span></td><td>央行货币政策委员会第四季度例会</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="region">国外事件</h2>
+      <table class="event-table">
+        <colgroup><col style="width:15%"><col style="width:33%"><col style="width:52%"></colgroup>
+        <thead>
+          <tr><th scope="col">月份</th><th scope="col">日期</th><th scope="col">事件名称</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-month" rowspan="8">1月</td><td class="col-date">6日–9日</td><td>国际消费电子展CES 2027（美国拉斯维加斯，AI、芯片、汽车科技，影响A股科技链）</td></tr>
+          <tr><td class="col-date">中旬</td><td>美股2026年四季度财报季开启（银行股与科技巨头集中披露）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考上次：2026年1月</span></td><td>世界经济论坛年会（瑞士达沃斯）</td></tr>
+          <tr><td class="col-date">26日–27日<span class="note">27日公布利率决议，北京时间28日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-date">未定<span class="note">全年共8次：1月、3月、4月、6月、7月、9月、10月、12月，参考2026年节奏</span></td><td>欧洲央行议息会议</td></tr>
+          <tr><td class="col-date">未定<span class="note">全年共8次，参考2026年节奏</span></td><td>日本央行议息会议</td></tr>
+          <tr><td class="col-date">未定<span class="note">每月公布：非农为每月第一个周五，CPI为月中旬</span></td><td>美国CPI与非农就业数据公布</td></tr>
+          <tr><td class="col-date">未定<span class="note">时间不定，含301条款复审等对华关税动向，影响出口链</span></td><td>美国对华关税政策调整窗口</td></tr>
+          <tr><td class="col-month">2月</td><td class="col-date">未定<span class="note">参考上次：2026年2月</span></td><td>慕尼黑安全会议（德国慕尼黑）</td></tr>
+          <tr><td class="col-month" rowspan="2">3月</td><td class="col-date">16日–17日<span class="note">17日公布利率决议，北京时间18日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：3月举行，AI算力产业链</span></td><td>英伟达GTC大会（美国圣何塞）</td></tr>
+          <tr><td class="col-month" rowspan="4">4月</td><td class="col-date">中旬</td><td>美股一季度财报季开启（科技巨头集中披露）</td></tr>
+          <tr><td class="col-date">18日首轮 · 5月2日第二轮</td><td>法国总统大选</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：4月举行</span></td><td>国际货币基金组织与世界银行春季会议（美国华盛顿）</td></tr>
+          <tr><td class="col-date">27日–28日<span class="note">28日公布利率决议，北京时间29日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-month" rowspan="3">5月</td><td class="col-date">1日<span class="note">参考往年：5月初第一个周六</span></td><td>伯克希尔·哈撒韦股东大会（美国奥马哈）</td></tr>
+          <tr><td class="col-date">11日–15日</td><td>欧洲歌唱大赛（保加利亚布尔加斯）</td></tr>
+          <tr><td class="col-date">15日–8月15日</td><td>贝尔格莱德世博会（塞尔维亚）</td></tr>
+          <tr><td class="col-month" rowspan="7">6月</td><td class="col-date">未定<span class="note">参考往年：6月初举行，AI与半导体产业链</span></td><td>台北国际电脑展Computex</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：6月上旬举行，苹果产业链</span></td><td>苹果全球开发者大会WWDC</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：6月举行</span></td><td>七国集团（G7）峰会</td></tr>
+          <tr><td class="col-date">15日–16日<span class="note">16日公布利率决议，北京时间17日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：6月前后举行，关系油价与能源股</span></td><td>OPEC+部长级会议</td></tr>
+          <tr><td class="col-date">19日–7月17日</td><td>非洲国家杯足球赛（肯尼亚、坦桑尼亚、乌干达）</td></tr>
+          <tr><td class="col-date">24日–7月25日</td><td>国际足联女足世界杯（巴西）</td></tr>
+          <tr><td class="col-month" rowspan="2">7月</td><td class="col-date">中旬</td><td>美股二季度财报季开启（科技巨头集中披露）</td></tr>
+          <tr><td class="col-date">27日–28日<span class="note">28日公布利率决议，北京时间29日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-month" rowspan="3">8月</td><td class="col-date">2日</td><td>日全食（西班牙、北非等地可见）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：8月下旬举行，全球货币政策风向</span></td><td>杰克逊霍尔全球央行年会（美国怀俄明州）</td></tr>
+          <tr><td class="col-date">27日–9月12日</td><td>男篮世界杯（卡塔尔）</td></tr>
+          <tr><td class="col-month" rowspan="4">9月</td><td class="col-date">未定<span class="note">参考往年：9月举行，苹果产业链</span></td><td>苹果秋季新品发布会</td></tr>
+          <tr><td class="col-date">17日–19日</td><td>莱德杯高尔夫球赛（爱尔兰）</td></tr>
+          <tr><td class="col-date">21日–22日<span class="note">22日公布利率决议，北京时间23日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：9月下旬举行</span></td><td>联合国大会一般性辩论（美国纽约）</td></tr>
+          <tr><td class="col-month" rowspan="5">10月</td><td class="col-date">1日–11月13日</td><td>橄榄球世界杯（澳大利亚）</td></tr>
+          <tr><td class="col-date">4日–11月21日</td><td>板球世界杯（南非、津巴布韦、纳米比亚）</td></tr>
+          <tr><td class="col-date">中旬</td><td>美股三季度财报季开启（科技巨头集中披露）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：10月举行</span></td><td>国际货币基金组织与世界银行年会</td></tr>
+          <tr><td class="col-date">26日–27日<span class="note">27日公布利率决议，北京时间28日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-month" rowspan="4">11月</td><td class="col-date">未定<span class="note">参考往年：11月举行</span></td><td>亚太经合组织（APEC）峰会（越南）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：11月举行</span></td><td>二十国集团（G20）峰会（英国）</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：11月举行</span></td><td>联合国气候变化大会COP32</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：11月底至12月初举行，关系油价与能源股</span></td><td>OPEC+部长级会议</td></tr>
+          <tr><td class="col-month" rowspan="2">12月</td><td class="col-date">14日–15日<span class="note">15日公布利率决议，北京时间16日凌晨</span></td><td>美联储FOMC议息会议</td></tr>
+          <tr><td class="col-date">23日–2028年1月21日</td><td>亚洲杯足球赛（沙特阿拉伯，已改期）</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="region">下月事件总汇：2027年1月</h2>
+      <table class="event-table">
+        <colgroup><col style="width:15%"><col style="width:33%"><col style="width:52%"></colgroup>
+        <thead>
+          <tr><th scope="col">月份</th><th scope="col">日期</th><th scope="col">事件名称</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-month" rowspan="32">1月</td><td class="col-date">1日 星期五</td><td>节日 · 元旦假期，A股、美股、欧股多地休市</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：每两个月举行，预计1月上旬，正式日期待OPEC公布</span></td><td>OPEC+联合部长级监督委员会（JMMC）会议，关系油价与能源股</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：1月初公布，预计4日前后</span></td><td>中国财新制造业PMI（12月）公布</td></tr>
+          <tr><td class="col-date">4日 星期一</td><td>A股2027年首个交易日；美国ISM制造业PMI（12月）公布</td></tr>
+          <tr><td class="col-date">5日 星期二</td><td>美国JOLTS职位空缺（11月）公布</td></tr>
+          <tr><td class="col-date">6日–9日</td><td>国际消费电子展CES 2027（美国拉斯维加斯，AI、芯片、汽车科技，影响科技股）</td></tr>
+          <tr><td class="col-date">8日 星期五</td><td>美国非农就业报告（12月）公布</td></tr>
+          <tr><td class="col-date">9日<span class="note">预计，2027年发布日历待公布，参考往年：9日前后</span></td><td>中国CPI、PPI（12月）公布</td></tr>
+          <tr><td class="col-date">11日 星期一</td><td>日本成人日假期，日本股市休市</td></tr>
+          <tr><td class="col-date">13日 星期三</td><td>美国CPI（12月）公布</td></tr>
+          <tr><td class="col-date">14日 星期四</td><td>美国PPI（12月）公布</td></tr>
+          <tr><td class="col-date">14日 星期四</td><td>美股财报季开启：摩根大通、花旗、摩根士丹利、富国银行公布财报</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：1月中旬公布</span></td><td>中国进出口贸易数据（12月）公布</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考往年：1月中旬公布</span></td><td>中国社会融资规模、M2与新增贷款数据（12月）公布</td></tr>
+          <tr><td class="col-date">15日 星期五</td><td>中国股指期货交割日</td></tr>
+          <tr><td class="col-date">15日 星期五</td><td>美国零售销售（12月）公布；美国银行公布财报</td></tr>
+          <tr><td class="col-date">18日 星期一</td><td>美国马丁·路德·金日，美股休市</td></tr>
+          <tr><td class="col-date">18日–22日</td><td>世界经济论坛年会 · 达沃斯论坛（瑞士达沃斯）</td></tr>
+          <tr><td class="col-date">19日 星期二</td><td>高盛、奈飞（Netflix）公布财报</td></tr>
+          <tr><td class="col-date">未定<span class="note">参考上次：2026年1月19日前后公布</span></td><td>中国GDP（2026年四季度及全年）、工业增加值、社会消费品零售、固定资产投资公布</td></tr>
+          <tr><td class="col-date">20日 星期三</td><td>中国LPR公布（1年期与5年期贷款市场报价利率）</td></tr>
+          <tr><td class="col-date">20日 星期三</td><td>英国CPI（12月）公布</td></tr>
+          <tr><td class="col-date">21日–22日</td><td>日本央行货币政策会议，22日公布利率决议</td></tr>
+          <tr><td class="col-date">26日–27日</td><td>美联储FOMC议息会议，27日公布利率决议</td></tr>
+          <tr><td class="col-date">27日 星期三</td><td>加拿大央行公布利率决议</td></tr>
+          <tr><td class="col-date">27日 星期三</td><td>微软、Meta、特斯拉公布财报</td></tr>
+          <tr><td class="col-date">28日 星期四</td><td>美国GDP初值（2026年四季度）、PCE物价数据公布</td></tr>
+          <tr><td class="col-date">28日 星期四</td><td>苹果公布财报</td></tr>
+          <tr><td class="col-date">29日 星期五</td><td>欧元区GDP初值（2026年四季度）公布；美国就业成本指数（四季度）公布</td></tr>
+          <tr><td class="col-date">31日 星期日</td><td>中国官方制造业PMI（1月）公布</td></tr>
+          <tr><td class="col-date">31日前</td><td>A股上市公司2026年年报业绩预告密集披露，31日为多类公司预告截止日</td></tr>
+          <tr><td class="col-date">未定<span class="note">1月无议息会议，参考下次：2月4日公布决议</span></td><td>欧洲央行1月无议息会议（下次在2月）</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- A股涨停板分析页：2026年12月10日收盘涨停股池（东方财富涨停股池），五列表格，按连板数量从高到低、同连板按最初涨停时间从早到晚排列 -->
+  <div id="view-zhangting" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>A股涨停板分析</h1>
+      <p class="sub">2026年12月10日收盘 · 共59只涨停 · 按连板数量从高到低排列，同一连板数量按最初涨停时间从早到晚排列 · “有”表示盘中打开过涨停板</p>
+      <table class="event-table zt-table">
+        <colgroup><col style="width:13%"><col style="width:22%"><col style="width:21%"><col style="width:17%"><col style="width:27%"></colgroup>
+        <thead>
+          <tr><th scope="col">连板数量</th><th scope="col">股票名称</th><th scope="col">最初涨停时间</th><th scope="col">有无打开涨停板</th><th scope="col">涨停所属板块</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-lb">4板</td><td>西安饮食</td><td class="col-time">09:31:12</td><td class="col-open">无</td><td>酒店餐饮</td></tr>
+          <tr><td class="col-lb">4板</td><td>会稽山</td><td class="col-time">14:47:41</td><td class="col-open">无</td><td>非白酒</td></tr>
+          <tr><td class="col-lb">3板</td><td>银宝山新</td><td class="col-time">09:25:00</td><td class="col-open">无</td><td>专用设备</td></tr>
+          <tr><td class="col-lb">3板</td><td>诚邦股份</td><td class="col-time">09:30:10</td><td class="col-open">有</td><td>半导体</td></tr>
+          <tr><td class="col-lb">3板</td><td>二六三</td><td class="col-time">10:03:51</td><td class="col-open">无</td><td>通信服务</td></tr>
+          <tr><td class="col-lb">3板</td><td>百傲化学</td><td class="col-time">10:51:32</td><td class="col-open">有</td><td>农化制品</td></tr>
+          <tr><td class="col-lb">2板</td><td>华新精科</td><td class="col-time">09:30:02</td><td class="col-open">无</td><td>电机Ⅱ</td></tr>
+          <tr><td class="col-lb">2板</td><td>快克智能</td><td class="col-time">09:30:14</td><td class="col-open">有</td><td>自动化设备</td></tr>
+          <tr><td class="col-lb">2板</td><td>宏柏新材</td><td class="col-time">09:30:29</td><td class="col-open">无</td><td>化学制品</td></tr>
+          <tr><td class="col-lb">2板</td><td>东信和平</td><td class="col-time">09:30:33</td><td class="col-open">无</td><td>通信设备</td></tr>
+          <tr><td class="col-lb">2板</td><td>峨眉山Ａ</td><td class="col-time">09:32:15</td><td class="col-open">无</td><td>旅游及景区</td></tr>
+          <tr><td class="col-lb">2板</td><td>西藏旅游</td><td class="col-time">09:52:13</td><td class="col-open">有</td><td>旅游及景区</td></tr>
+          <tr><td class="col-lb">2板</td><td>设计总院</td><td class="col-time">11:24:29</td><td class="col-open">无</td><td>工程咨询</td></tr>
+          <tr><td class="col-lb">1板</td><td>华东数控</td><td class="col-time">09:25:00</td><td class="col-open">有</td><td>通用设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>华东重机</td><td class="col-time">09:25:00</td><td class="col-open">有</td><td>工程机械</td></tr>
+          <tr><td class="col-lb">1板</td><td>北纬科技</td><td class="col-time">09:30:00</td><td class="col-open">有</td><td>通信服务</td></tr>
+          <tr><td class="col-lb">1板</td><td>福达股份</td><td class="col-time">09:30:54</td><td class="col-open">有</td><td>汽车零部件</td></tr>
+          <tr><td class="col-lb">1板</td><td>荣联科技</td><td class="col-time">09:31:06</td><td class="col-open">有</td><td>IT服务Ⅱ</td></tr>
+          <tr><td class="col-lb">1板</td><td>梦网科技</td><td class="col-time">09:31:15</td><td class="col-open">无</td><td>通信服务</td></tr>
+          <tr><td class="col-lb">1板</td><td>百洋股份</td><td class="col-time">09:32:06</td><td class="col-open">有</td><td>饲料</td></tr>
+          <tr><td class="col-lb">1板</td><td>盛邦安全</td><td class="col-time">09:32:11</td><td class="col-open">有</td><td>软件开发</td></tr>
+          <tr><td class="col-lb">1板</td><td>春秋电子</td><td class="col-time">09:34:27</td><td class="col-open">无</td><td>消费电子</td></tr>
+          <tr><td class="col-lb">1板</td><td>声迅股份</td><td class="col-time">09:35:09</td><td class="col-open">无</td><td>计算机设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>大亚圣象</td><td class="col-time">09:36:03</td><td class="col-open">无</td><td>家居用品</td></tr>
+          <tr><td class="col-lb">1板</td><td>德尔未来</td><td class="col-time">09:37:45</td><td class="col-open">无</td><td>家居用品</td></tr>
+          <tr><td class="col-lb">1板</td><td>远东传动</td><td class="col-time">09:39:12</td><td class="col-open">有</td><td>汽车零部件</td></tr>
+          <tr><td class="col-lb">1板</td><td>望变电气</td><td class="col-time">09:39:52</td><td class="col-open">有</td><td>电网设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>舍得酒业</td><td class="col-time">09:41:43</td><td class="col-open">无</td><td>白酒Ⅱ</td></tr>
+          <tr><td class="col-lb">1板</td><td>南宁百货</td><td class="col-time">09:44:28</td><td class="col-open">有</td><td>一般零售</td></tr>
+          <tr><td class="col-lb">1板</td><td>桂林旅游</td><td class="col-time">09:49:45</td><td class="col-open">有</td><td>旅游及景区</td></tr>
+          <tr><td class="col-lb">1板</td><td>青海春天</td><td class="col-time">09:52:50</td><td class="col-open">有</td><td>食品加工</td></tr>
+          <tr><td class="col-lb">1板</td><td>陕西金叶</td><td class="col-time">09:55:21</td><td class="col-open">无</td><td>包装印刷</td></tr>
+          <tr><td class="col-lb">1板</td><td>浙大网新</td><td class="col-time">09:58:43</td><td class="col-open">无</td><td>IT服务Ⅱ</td></tr>
+          <tr><td class="col-lb">1板</td><td>龙版传媒</td><td class="col-time">09:59:20</td><td class="col-open">无</td><td>出版</td></tr>
+          <tr><td class="col-lb">1板</td><td>荣丰控股</td><td class="col-time">09:59:33</td><td class="col-open">无</td><td>房地产开发</td></tr>
+          <tr><td class="col-lb">1板</td><td>天娱数科</td><td class="col-time">10:02:33</td><td class="col-open">有</td><td>广告营销</td></tr>
+          <tr><td class="col-lb">1板</td><td>云南旅游</td><td class="col-time">10:05:21</td><td class="col-open">有</td><td>旅游及景区</td></tr>
+          <tr><td class="col-lb">1板</td><td>张家界</td><td class="col-time">10:08:51</td><td class="col-open">有</td><td>旅游及景区</td></tr>
+          <tr><td class="col-lb">1板</td><td>绿康生化</td><td class="col-time">10:13:09</td><td class="col-open">有</td><td>动物保健</td></tr>
+          <tr><td class="col-lb">1板</td><td>一鸣食品</td><td class="col-time">10:17:23</td><td class="col-open">有</td><td>饮料乳品</td></tr>
+          <tr><td class="col-lb">1板</td><td>西域旅游</td><td class="col-time">10:18:12</td><td class="col-open">有</td><td>旅游及景区</td></tr>
+          <tr><td class="col-lb">1板</td><td>酒鬼酒</td><td class="col-time">10:18:27</td><td class="col-open">有</td><td>白酒Ⅱ</td></tr>
+          <tr><td class="col-lb">1板</td><td>冰山冷热</td><td class="col-time">10:28:42</td><td class="col-open">有</td><td>通用设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>臻宝科技</td><td class="col-time">10:29:53</td><td class="col-open">有</td><td>半导体</td></tr>
+          <tr><td class="col-lb">1板</td><td>郑中设计</td><td class="col-time">10:30:54</td><td class="col-open">无</td><td>装修装饰</td></tr>
+          <tr><td class="col-lb">1板</td><td>中京电子</td><td class="col-time">10:31:24</td><td class="col-open">有</td><td>元件</td></tr>
+          <tr><td class="col-lb">1板</td><td>海正生材</td><td class="col-time">10:33:15</td><td class="col-open">无</td><td>塑料</td></tr>
+          <tr><td class="col-lb">1板</td><td>弘元绿能</td><td class="col-time">10:33:31</td><td class="col-open">无</td><td>光伏设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>盛剑科技</td><td class="col-time">10:44:40</td><td class="col-open">无</td><td>环保设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>瑞泰科技</td><td class="col-time">11:00:48</td><td class="col-open">无</td><td>装修建材</td></tr>
+          <tr><td class="col-lb">1板</td><td>光大嘉宝</td><td class="col-time">11:14:11</td><td class="col-open">有</td><td>房地产开发</td></tr>
+          <tr><td class="col-lb">1板</td><td>富奥股份</td><td class="col-time">13:00:06</td><td class="col-open">无</td><td>汽车零部件</td></tr>
+          <tr><td class="col-lb">1板</td><td>贝因美</td><td class="col-time">13:02:39</td><td class="col-open">有</td><td>饮料乳品</td></tr>
+          <tr><td class="col-lb">1板</td><td>千禾味业</td><td class="col-time">13:03:06</td><td class="col-open">有</td><td>调味发酵品</td></tr>
+          <tr><td class="col-lb">1板</td><td>惠而浦</td><td class="col-time">13:05:05</td><td class="col-open">无</td><td>白色家电</td></tr>
+          <tr><td class="col-lb">1板</td><td>朗姿股份</td><td class="col-time">13:10:21</td><td class="col-open">有</td><td>医疗美容</td></tr>
+          <tr><td class="col-lb">1板</td><td>珠免集团</td><td class="col-time">13:15:07</td><td class="col-open">有</td><td>旅游零售</td></tr>
+          <tr><td class="col-lb">1板</td><td>恒宝股份</td><td class="col-time">13:20:21</td><td class="col-open">无</td><td>通信设备</td></tr>
+          <tr><td class="col-lb">1板</td><td>电子城</td><td class="col-time">13:26:45</td><td class="col-open">无</td><td>房地产开发</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="region">按板块分类</h2>
+      <p class="sub">2026年12月10日收盘 · 仅列涨停股2只及以上的板块，共11个板块29只 · 同一板块排在一起，板块内按连板数从高到低、同一连板数按涨停时间从早到晚排列</p>
+      <table class="event-table zt-table zt2-table">
+        <colgroup><col style="width:22%"><col style="width:13%"><col style="width:38%"><col style="width:27%"></colgroup>
+        <thead>
+          <tr><th scope="col">板块</th><th scope="col">连板数</th><th scope="col">股票名称和代码</th><th scope="col">涨停时间</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-board" rowspan="2">半导体</td><td class="col-lb">3板</td><td class="col-stock">诚邦股份 603316</td><td class="col-time">09:30:10</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">臻宝科技 688797</td><td class="col-time">10:29:53</td></tr>
+          <tr><td class="col-board" rowspan="3">通信服务</td><td class="col-lb">3板</td><td class="col-stock">二六三 002467</td><td class="col-time">10:03:51</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">北纬科技 002148</td><td class="col-time">09:30:00</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">梦网科技 002123</td><td class="col-time">09:31:15</td></tr>
+          <tr><td class="col-board" rowspan="2">通信设备</td><td class="col-lb">2板</td><td class="col-stock">东信和平 002017</td><td class="col-time">09:30:33</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">恒宝股份 002104</td><td class="col-time">13:20:21</td></tr>
+          <tr><td class="col-board" rowspan="6">旅游及景区</td><td class="col-lb">2板</td><td class="col-stock">峨眉山Ａ 000888</td><td class="col-time">09:32:15</td></tr>
+          <tr><td class="col-lb">2板</td><td class="col-stock">西藏旅游 600749</td><td class="col-time">09:52:13</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">桂林旅游 000978</td><td class="col-time">09:49:45</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">云南旅游 002059</td><td class="col-time">10:05:21</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">张家界 000430</td><td class="col-time">10:08:51</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">西域旅游 300859</td><td class="col-time">10:18:12</td></tr>
+          <tr><td class="col-board" rowspan="2">通用设备</td><td class="col-lb">1板</td><td class="col-stock">华东数控 002248</td><td class="col-time">09:25:00</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">冰山冷热 000530</td><td class="col-time">10:28:42</td></tr>
+          <tr><td class="col-board" rowspan="3">汽车零部件</td><td class="col-lb">1板</td><td class="col-stock">福达股份 603166</td><td class="col-time">09:30:54</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">远东传动 002406</td><td class="col-time">09:39:12</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">富奥股份 000030</td><td class="col-time">13:00:06</td></tr>
+          <tr><td class="col-board" rowspan="2">IT服务Ⅱ</td><td class="col-lb">1板</td><td class="col-stock">荣联科技 002642</td><td class="col-time">09:31:06</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">浙大网新 600797</td><td class="col-time">09:58:43</td></tr>
+          <tr><td class="col-board" rowspan="2">家居用品</td><td class="col-lb">1板</td><td class="col-stock">大亚圣象 000910</td><td class="col-time">09:36:03</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">德尔未来 002631</td><td class="col-time">09:37:45</td></tr>
+          <tr><td class="col-board" rowspan="2">白酒Ⅱ</td><td class="col-lb">1板</td><td class="col-stock">舍得酒业 600702</td><td class="col-time">09:41:43</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">酒鬼酒 000799</td><td class="col-time">10:18:27</td></tr>
+          <tr><td class="col-board" rowspan="3">房地产开发</td><td class="col-lb">1板</td><td class="col-stock">荣丰控股 000668</td><td class="col-time">09:59:33</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">光大嘉宝 600622</td><td class="col-time">11:14:11</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">电子城 600658</td><td class="col-time">13:26:45</td></tr>
+          <tr><td class="col-board" rowspan="2">饮料乳品</td><td class="col-lb">1板</td><td class="col-stock">一鸣食品 605179</td><td class="col-time">10:17:23</td></tr>
+          <tr><td class="col-lb">1板</td><td class="col-stock">贝因美 002570</td><td class="col-time">13:02:39</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="region">明日继续上涨潜力 Top 10（判断，仅供参考）</h2>
+      <p class="sub">针对2026年12月11日 · 只从2026年12月10日收盘59只涨停股中选出10只，按明日继续涨停或大涨的可能性从高到低排列 · 判断依据：板块与热点逻辑、连板梯队与封板强度（首次封板时间和有无打开涨停板）、涨停K线形态、MACD等技术走势</p>
+      <table class="event-table zt-table zt3-table">
+        <colgroup><col style="width:9%"><col style="width:20%"><col style="width:11%"><col style="width:15%"><col style="width:45%"></colgroup>
+        <thead>
+          <tr><th scope="col">排名</th><th scope="col">股票名称和代码</th><th scope="col">连板数</th><th scope="col">所属板块</th><th scope="col">判断理由</th></tr>
+        </thead>
+        <tbody>
+          <tr class="top"><td class="col-rank">1</td><td class="col-stock">西安饮食 000721</td><td class="col-lb">4板</td><td>酒店餐饮</td><td class="col-reason">全场最高4板龙头，大消费主线核心，与会稽山同为4板、消费梯队高度最高；09:31早盘快速封板且全天未打开，封板强度全场最强一档；K线四连阳加速上行，MACD红柱持续放大、均线多头排列，未现顶背离，明日冲击5板概率最高。</td></tr>
+          <tr class="top"><td class="col-rank">2</td><td class="col-stock">银宝山新 002786</td><td class="col-lb">3板</td><td>专用设备</td><td class="col-reason">09:25集合竞价即封板、全天无打开，是3板中封板最早的一只，资金一致性最强；K线接近一字板，抛压最小；MACD金叉后红柱放大，短线动能最足。不足是专用设备板块只有它一只高度股、缺梯队助攻，晋级4板预期仅次于最高板。</td></tr>
+          <tr class="top"><td class="col-rank">3</td><td class="col-stock">峨眉山Ａ 000888</td><td class="col-lb">2板</td><td>旅游及景区</td><td class="col-reason">旅游及景区是当日最强板块、共6只涨停，板块梯队最完整；它与西藏旅游同为板块2板领涨，09:32早封且无打开，封板质量为板块内最好；K线二连阳突破，MACD由弱转强、红柱初现，借板块合力明日晋级3板、争夺板块龙头的概率高。</td></tr>
+          <tr><td class="col-rank">4</td><td class="col-stock">二六三 002467</td><td class="col-lb">3板</td><td>通信服务</td><td class="col-reason">通信服务板块3只涨停，它是板块最高3板龙头，下有北纬科技、梦网科技首板梯队支撑；10:03封板后全天无打开，封板稳定；连板K线实体饱满，MACD红柱延续放大，数字通信热点逻辑下延续性较好，明日晋级4板可期。</td></tr>
+          <tr><td class="col-rank">5</td><td class="col-stock">东信和平 002017</td><td class="col-lb">2板</td><td>通信设备</td><td class="col-reason">09:30开盘即封、全天无打开，是2板中封板最早的一批，强度突出；通信设备与通信服务同属大通信主线、合计5只涨停形成共振，热点逻辑成立；K线为二连板光头阳线，MACD金叉初成、动能转强，明日晋级3板预期靠前。</td></tr>
+          <tr><td class="col-rank">6</td><td class="col-stock">会稽山 601579</td><td class="col-lb">4板</td><td>非白酒</td><td class="col-reason">同为全场最高4板，高度优势明显，且与西安饮食同属大消费、可互相带动；但14:47尾盘才首次封板、为全场最晚，分歧大、筹码稳定性明显弱于早盘封板的龙头；K线属尾盘拉板形态，MACD虽保持多头但短线乖离偏大，明日有冲高潜力，继续封板的不确定性高于前五名。</td></tr>
+          <tr><td class="col-rank">7</td><td class="col-stock">诚邦股份 603316</td><td class="col-lb">3板</td><td>半导体</td><td class="col-reason">3板高度，半导体属科技热点，板块另有臻宝科技首板助攻；09:30早盘即上板，资金进攻意愿强，但盘中打开过涨停，封板强度打折；K线为分歧换手板，MACD红柱仍在放大，若明日放量回封仍有晋级机会，但需防高位震荡，故排在3板梯队靠后。</td></tr>
+          <tr><td class="col-rank">8</td><td class="col-stock">西藏旅游 600749</td><td class="col-lb">2板</td><td>旅游及景区</td><td class="col-reason">同属最强旅游板块的2板梯队，板块6只涨停的赚钱效应是最大支撑；09:52封板不算晚，但盘中打开过涨停，封板强度弱于同板块的峨眉山Ａ；K线为换手二板，MACD转强，主要靠板块合力，明日仍有晋级3板可能，个股强度列板块第二。</td></tr>
+          <tr><td class="col-rank">9</td><td class="col-stock">百傲化学 603360</td><td class="col-lb">3板</td><td>农化制品</td><td class="col-reason">3板高度本身稀缺，全场3板仅4只，高度梯队占位是其优势；但农化制品板块当日只有它一只涨停，没有板块梯队和热点共振，且10:51封板偏晚、盘中打开过，属独立走势；K线高位换手，MACD动能尚在，但延续更依赖个股资金接力，故列在高度股末位。</td></tr>
+          <tr><td class="col-rank">10</td><td class="col-stock">舍得酒业 600702</td><td class="col-lb">1板</td><td>白酒Ⅱ</td><td class="col-reason">首板中潜力最突出的一只：白酒板块2只涨停，且与西安饮食、会稽山的大消费主线同频，有高标梯队带动；09:41早盘封板且全天无打开，是首板中封板质量最好的一批；K线首阳突破，MACD低位金叉，位置明显低于连板高标，明日大涨或晋级2板的性价比较高。</td></tr>
+        </tbody>
+      </table>
+      <p class="zt3-note">说明：以上排序只是基于2026年12月10日收盘数据的判断结果，不是保证，也不构成投资建议。连板越高、封板越晚或打开次数越多，次日分歧和回落风险越大；股市有风险，入市需谨慎。</p>
+    </main>
+  </div>
+
+<script>
+  function render(){
+    var isYaowen = window.location.hash === '#yaowen';
+    var isQuanqiu = window.location.hash === '#quanqiu';
+    var isGushi = window.location.hash === '#gushi';
+    var isQihuo = window.location.hash === '#qihuo';
+    var isShijian = window.location.hash === '#shijian';
+    var isZhangting = window.location.hash === '#zhangting';
+    document.getElementById('view-home').hidden = isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting;
+    document.getElementById('view-yaowen').hidden = !isYaowen;
+    document.getElementById('view-quanqiu').hidden = !isQuanqiu;
+    document.getElementById('view-gushi').hidden = !isGushi;
+    document.getElementById('view-qihuo').hidden = !isQihuo;
+    document.getElementById('view-shijian').hidden = !isShijian;
+    document.getElementById('view-zhangting').hidden = !isZhangting;
+    if (isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting) { window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>
