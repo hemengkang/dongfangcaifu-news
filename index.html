@@ -117,6 +117,11 @@
     color:var(--muted);
   }
   /* ---------- 公众号最新消息页：一、公众号消息（账号列表）二、最新文章（时间 / 公众号名称 / 文章名称） ---------- */
+  .yw-entry{display:block;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;text-align:center;font-weight:700;font-size:17px;color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .yw-entry span{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--muted)}
+  .yw-entry:active{opacity:.6}
+  .yw-sub{font-size:15px;font-weight:700;margin:14px 0 2px}
+  .yw-note{font-size:12px;color:var(--muted);margin-top:8px}
   .gzh-sec{font-size:18px;font-weight:800;margin:22px 0 4px}
   .gzh-grid{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .gzh-grid li{border:1px solid var(--line);border-radius:10px}
@@ -262,13 +267,96 @@
     </main>
   </div>
 
-  <!-- 要闻页：只有标题，点标题打开东方财富原文看内容 -->
+  <!-- 东方财富网要闻页：一、今天要闻 二、本月要闻 三、人气股票（2026-12-14 Parker 确认样板） -->
   <div id="view-yaowen" hidden>
     <main class="yaowen">
       <a class="back-link" href="#">‹ 返回</a>
       <h1>东方财富网要闻</h1>
-      <p class="sub">2026年12月14日 · 21:30更新 · 点标题打开原文</p>
-<ul class="title-list">
+      <p class="sub">每30分钟更新 · 点标题打开原文</p>
+      <div class="gzh-sec">一、今天要闻</div>
+      <a class="yw-entry" href="#yaowen-today">12月14日要闻 ›<span>点开看今天的要闻标题</span></a>
+      <div class="gzh-sec">二、本月要闻</div>
+      <a class="yw-entry" href="#yaowen-month">12月要闻 ›<span>点开按日期排列</span></a>
+      <div class="gzh-sec">三、人气股票</div>
+      <div class="yw-sub">当日人气前20</div>
+      <ul class="gzh-grid">
+        <li><a href="https://quote.eastmoney.com/sz000158.html" target="_blank" rel="noopener noreferrer">1 常山北明</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002086.html" target="_blank" rel="noopener noreferrer">2 东方海洋</a></li>
+        <li><a href="https://quote.eastmoney.com/sz000721.html" target="_blank" rel="noopener noreferrer">3 西安饮食</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600797.html" target="_blank" rel="noopener noreferrer">4 浙大网新</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002467.html" target="_blank" rel="noopener noreferrer">5 二六三</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600410.html" target="_blank" rel="noopener noreferrer">6 华胜天成</a></li>
+        <li><a href="https://quote.eastmoney.com/sh603667.html" target="_blank" rel="noopener noreferrer">7 五洲新春</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002432.html" target="_blank" rel="noopener noreferrer">8 九安医疗</a></li>
+        <li><a href="https://quote.eastmoney.com/sz000530.html" target="_blank" rel="noopener noreferrer">9 冰山冷热</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600396.html" target="_blank" rel="noopener noreferrer">10 华电辽能</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600839.html" target="_blank" rel="noopener noreferrer">11 四川长虹</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600126.html" target="_blank" rel="noopener noreferrer">12 杭钢股份</a></li>
+        <li><a href="https://quote.eastmoney.com/sh601633.html" target="_blank" rel="noopener noreferrer">13 长城汽车</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002242.html" target="_blank" rel="noopener noreferrer">14 九阳股份</a></li>
+        <li><a href="https://quote.eastmoney.com/sh605179.html" target="_blank" rel="noopener noreferrer">15 一鸣食品</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600726.html" target="_blank" rel="noopener noreferrer">16 华电能源</a></li>
+        <li><a href="https://quote.eastmoney.com/sh603191.html" target="_blank" rel="noopener noreferrer">17 望变电气</a></li>
+        <li><a href="https://quote.eastmoney.com/sz000993.html" target="_blank" rel="noopener noreferrer">18 闽东电力</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002685.html" target="_blank" rel="noopener noreferrer">19 华东重机</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600719.html" target="_blank" rel="noopener noreferrer">20 大连热电</a></li>
+      </ul>
+      <div class="yw-sub">当月人气前20</div>
+      <ul class="gzh-grid">
+        <li><a href="https://quote.eastmoney.com/sz000158.html" target="_blank" rel="noopener noreferrer">1 常山北明</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002086.html" target="_blank" rel="noopener noreferrer">2 东方海洋</a></li>
+        <li><a href="https://quote.eastmoney.com/sz000721.html" target="_blank" rel="noopener noreferrer">3 西安饮食</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600797.html" target="_blank" rel="noopener noreferrer">4 浙大网新</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002467.html" target="_blank" rel="noopener noreferrer">5 二六三</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600410.html" target="_blank" rel="noopener noreferrer">6 华胜天成</a></li>
+        <li><a href="https://quote.eastmoney.com/sh603667.html" target="_blank" rel="noopener noreferrer">7 五洲新春</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002432.html" target="_blank" rel="noopener noreferrer">8 九安医疗</a></li>
+        <li><a href="https://quote.eastmoney.com/sz000530.html" target="_blank" rel="noopener noreferrer">9 冰山冷热</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600396.html" target="_blank" rel="noopener noreferrer">10 华电辽能</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600839.html" target="_blank" rel="noopener noreferrer">11 四川长虹</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600126.html" target="_blank" rel="noopener noreferrer">12 杭钢股份</a></li>
+        <li><a href="https://quote.eastmoney.com/sh601633.html" target="_blank" rel="noopener noreferrer">13 长城汽车</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002242.html" target="_blank" rel="noopener noreferrer">14 九阳股份</a></li>
+        <li><a href="https://quote.eastmoney.com/sh605179.html" target="_blank" rel="noopener noreferrer">15 一鸣食品</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600726.html" target="_blank" rel="noopener noreferrer">16 华电能源</a></li>
+        <li><a href="https://quote.eastmoney.com/sh603191.html" target="_blank" rel="noopener noreferrer">17 望变电气</a></li>
+        <li><a href="https://quote.eastmoney.com/sz000993.html" target="_blank" rel="noopener noreferrer">18 闽东电力</a></li>
+        <li><a href="https://quote.eastmoney.com/sz002685.html" target="_blank" rel="noopener noreferrer">19 华东重机</a></li>
+        <li><a href="https://quote.eastmoney.com/sh600719.html" target="_blank" rel="noopener noreferrer">20 大连热电</a></li>
+      </ul>
+      <p class="yw-note">12月14日起按每日上榜累计</p>
+    </main>
+  </div>
+
+  <!-- 今天要闻子页 -->
+  <div id="view-yaowen-today" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#yaowen">‹ 返回</a>
+      <h1>今天要闻</h1>
+      <p class="sub">12月14日 · 点标题打开原文</p>
+      <ul class="title-list">
+<li><a href="https://finance.eastmoney.com/a/202612143954951535.html" target="_blank" rel="noopener noreferrer">CoreWeave：摩根士丹利、MUFG安排43亿美元贷款<time>12月14日 21:32</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954950964.html" target="_blank" rel="noopener noreferrer">加拿大11月CPI环比下降0.6% 预期下降0.4%<time>12月14日 21:30</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954947894.html" target="_blank" rel="noopener noreferrer">多家银行理财公司宣布旗下产品募集失败<time>12月14日 21:28</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954943575.html" target="_blank" rel="noopener noreferrer">美联储穆萨莱姆：改变通胀目标会损害公信力<time>12月14日 21:24</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954942864.html" target="_blank" rel="noopener noreferrer">4连板华新精科：拟回购2500万元至5000万元股份<time>12月14日 21:22</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954924963.html" target="_blank" rel="noopener noreferrer">商务部新闻发言人就美对量子、半导体领域相关物项实施出口管制事答记者问<time>12月14日 21:00</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954900524.html" target="_blank" rel="noopener noreferrer">12月14日晚间上市公司利好消息一览(附名单)<time>12月14日 20:31</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954888247.html" target="_blank" rel="noopener noreferrer">国家外汇管理局进一步优化跨境投融资便利化政策<time>12月14日 20:12</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954879747.html" target="_blank" rel="noopener noreferrer">美股夜盘首周成交403亿美元 英伟达屈居第二<time>12月14日 19:55</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612143954878935.html" target="_blank" rel="noopener noreferrer">上市三周 四大变化看主动ETF 有的十大重仓调了六只<time>12月14日 19:49</time></a></li>
+      </ul>
+    </main>
+  </div>
+
+  <!-- 本月要闻子页：按日期分组 -->
+  <div id="view-yaowen-month" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#yaowen">‹ 返回</a>
+      <h1>本月要闻</h1>
+      <p class="sub">12月 · 按日期排列 · 点标题打开原文</p>
+      <div class="gzh-sec">12月14日</div>
+      <ul class="title-list">
         <li><a href="https://finance.eastmoney.com/a/202612143954951535.html" target="_blank" rel="noopener noreferrer">CoreWeave：摩根士丹利、MUFG安排43亿美元贷款<time>12月14日 21:32</time></a></li>
         <li><a href="https://finance.eastmoney.com/a/202612143954950964.html" target="_blank" rel="noopener noreferrer">加拿大11月CPI环比下降0.6% 预期下降0.4%<time>12月14日 21:30</time></a></li>
         <li><a href="https://finance.eastmoney.com/a/202612143954947894.html" target="_blank" rel="noopener noreferrer">多家银行理财公司宣布旗下产品募集失败<time>12月14日 21:28</time></a></li>
@@ -279,6 +367,45 @@
         <li><a href="https://finance.eastmoney.com/a/202612143954888247.html" target="_blank" rel="noopener noreferrer">国家外汇管理局进一步优化跨境投融资便利化政策<time>12月14日 20:12</time></a></li>
         <li><a href="https://finance.eastmoney.com/a/202612143954879747.html" target="_blank" rel="noopener noreferrer">美股夜盘首周成交403亿美元 英伟达屈居第二<time>12月14日 19:55</time></a></li>
         <li><a href="https://finance.eastmoney.com/a/202612143954878935.html" target="_blank" rel="noopener noreferrer">上市三周 四大变化看主动ETF 有的十大重仓调了六只<time>12月14日 19:49</time></a></li>
+      </ul>
+      <div class="gzh-sec">12月13日</div>
+      <ul class="title-list">
+        <li><a href="https://finance.eastmoney.com/a/202612133954388328.html" target="_blank" rel="noopener noreferrer">伊朗称两艘油轮在霍尔木兹海峡触雷后起火爆炸<time>12月13日 23:29</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954308115.html" target="_blank" rel="noopener noreferrer">医保目录上新扩容，一批救命新药明年起可报！国家医保局在沪详解报销利好<time>12月13日 14:30</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954307163.html" target="_blank" rel="noopener noreferrer">刚拒绝配合美国对华设限，马来西亚总理安瓦尔又在中企承建铁路开通仪式上表态：单边施压有悖自由贸易，中国更加温和、更加公平<time>12月13日 14:20</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954296076.html" target="_blank" rel="noopener noreferrer">事关财政政策、民生保障等，财政部划定明年工作重点<time>12月13日 12:31</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954284410.html" target="_blank" rel="noopener noreferrer">习近平离京赴迈阿密出席二十国集团领导人第二十一次峰会<time>12月13日 10:30</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954284756.html" target="_blank" rel="noopener noreferrer">无惧市场抛售和特朗普压力？美联储多位官员“鹰言鹰语”：通胀阴霾未散！<time>12月13日 10:26</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954282359.html" target="_blank" rel="noopener noreferrer">特朗普：普京将以视频方式出席G20峰会<time>12月13日 09:56</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954282748.html" target="_blank" rel="noopener noreferrer">特朗普再次就中国公民梁杰财遇袭身亡案表态：涉案未成年嫌疑人或仅被拘禁一年半，必须尽快修改相关法律<time>12月13日 09:34</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954277316.html" target="_blank" rel="noopener noreferrer">A股重要调整，明起实施（附名单）<time>12月13日 08:46</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612133954262795.html" target="_blank" rel="noopener noreferrer">也门胡塞武装称对沙特实施五次军事行动<time>12月13日 06:13</time></a></li>
+      </ul>
+      <div class="gzh-sec">12月12日</div>
+      <ul class="title-list">
+        <li><a href="https://finance.eastmoney.com/a/202612123954252743.html" target="_blank" rel="noopener noreferrer">俄军称打击乌军多处交通和能源设施<time>12月12日 22:45</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954252390.html" target="_blank" rel="noopener noreferrer">八部门推进企业出海“高效办成一件事”<time>12月12日 22:37</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954246459.html" target="_blank" rel="noopener noreferrer">财政部：要实施更加积极有效的财政政策，更加注重惠民生、促消费、增后劲<time>12月12日 21:33</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954242153.html" target="_blank" rel="noopener noreferrer">比利时首相前往王宫提交辞呈<time>12月12日 20:25</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954239085.html" target="_blank" rel="noopener noreferrer">也门亚丁传出爆炸声<time>12月12日 19:50</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954239778.html" target="_blank" rel="noopener noreferrer">2027年医保七大重点工作公布<time>12月12日 19:49</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954235666.html" target="_blank" rel="noopener noreferrer">五部门划定乳业升级路线图 目标到2030年培育2—3家千亿乳企<time>12月12日 19:27</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954235724.html" target="_blank" rel="noopener noreferrer">证监会开出1.1亿元巨额罚单<time>12月12日 19:25</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954236458.html" target="_blank" rel="noopener noreferrer">16部门联合发文促服务业就业 提质扩容深挖就业“蓄水池”<time>12月12日 19:22</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612123954235255.html" target="_blank" rel="noopener noreferrer">伊朗革命卫队称一超级油轮在霍尔木兹海峡触雷起火<time>12月12日 19:20</time></a></li>
+      </ul>
+      <div class="gzh-sec">12月11日</div>
+      <ul class="title-list">
+        <li><a href="https://finance.eastmoney.com/a/202612113953917369.html" target="_blank" rel="noopener noreferrer">跨境支付通（内地-澳门）将上线 首批22家机构参与<time>12月11日 23:50</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953917785.html" target="_blank" rel="noopener noreferrer">中国官方就电信网络诈骗问题约谈哔哩哔哩平台<time>12月11日 23:50</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953917620.html" target="_blank" rel="noopener noreferrer">重磅！中证协划定保代执业硬红线：全链条禁止违规入股，明确AI不能代替尽调<time>12月11日 23:48</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953903830.html" target="_blank" rel="noopener noreferrer">炒错了？华新精科3连板，机器人业务营收占比却不到0.6%<time>12月11日 22:57</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953903189.html" target="_blank" rel="noopener noreferrer">5700亿“银行系”基金巨头，官宣“换帅”！<time>12月11日 22:57</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953903313.html" target="_blank" rel="noopener noreferrer">证监会严肃查处晶华微财务造假案件 涉嫌欺诈发行触及重大违法强制退市<time>12月11日 22:55</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953901183.html" target="_blank" rel="noopener noreferrer">国际油价大跌带动航空股集体走高 多只航空股涨超6%<time>12月11日 22:49</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953897744.html" target="_blank" rel="noopener noreferrer">芝加哥联储行长奥斯坦·古尔斯比表示：美国经济增长一直相当稳健 通胀充其量只是持平 多项通胀指标的走向错误<time>12月11日 22:48</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953899413.html" target="_blank" rel="noopener noreferrer">飞行汽车扎堆珠海航展！车企地上卷不动了：卖一辆车只赚3000元，上天能撬动万亿蓝海？<time>12月11日 22:46</time></a></li>
+        <li><a href="https://finance.eastmoney.com/a/202612113953897176.html" target="_blank" rel="noopener noreferrer">中证协划定保代执业硬红线：全链条禁止违规入股，明确AI不能代替尽调<time>12月11日 22:43</time></a></li>
       </ul>
     </main>
   </div>
@@ -860,6 +987,8 @@
 <script>
   function render(){
     var isYaowen = window.location.hash === '#yaowen';
+    var isYaowenToday = window.location.hash === '#yaowen-today';
+    var isYaowenMonth = window.location.hash === '#yaowen-month';
     var isQuanqiu = window.location.hash === '#quanqiu';
     var isGushi = window.location.hash === '#gushi';
     var isQihuo = window.location.hash === '#qihuo';
@@ -879,8 +1008,10 @@
     var isGzhNiutanqin = window.location.hash === '#gongzhonghao-niutanqin';
     var isGzhFantong = window.location.hash === '#gongzhonghao-fantong';
     var isGzhShoulouchu = window.location.hash === '#gongzhonghao-shoulouchu';
-    document.getElementById('view-home').hidden = isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu;
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu;
     document.getElementById('view-yaowen').hidden = !isYaowen;
+    document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
+    document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
     document.getElementById('view-quanqiu').hidden = !isQuanqiu;
     document.getElementById('view-gushi').hidden = !isGushi;
     document.getElementById('view-qihuo').hidden = !isQihuo;
@@ -900,7 +1031,7 @@
     document.getElementById('view-gongzhonghao-niutanqin').hidden = !isGzhNiutanqin;
     document.getElementById('view-gongzhonghao-fantong').hidden = !isGzhFantong;
     document.getElementById('view-gongzhonghao-shoulouchu').hidden = !isGzhShoulouchu;
-    if (isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu) { window.scrollTo(0, 0); }
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
