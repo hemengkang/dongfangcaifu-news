@@ -695,6 +695,9 @@
       <ul class="title-list">
         <li><a href="#gongzhonghao-daofeng">刀锋2020<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-aigujun">爱股君2020<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-xuxiaoming">徐小明<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-jianfang">简放<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-meisen">梅森投研<time>历史文章 ›</time></a></li>
       </ul>
       <div class="gzh-sec">二、最新文章</div>
       <!-- 最新文章：保留昨天和今天的文章，前天的去掉；排列 时间 / 公众号名称 / 文章名称 -->
@@ -731,6 +734,36 @@
     </main>
   </div>
 
+  <!-- 徐小明 历史文章 -->
+  <div id="view-gongzhonghao-xuxiaoming" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>徐小明</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 简放 历史文章 -->
+  <div id="view-gongzhonghao-jianfang" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>简放</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 梅森投研 历史文章 -->
+  <div id="view-gongzhonghao-meisen" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>梅森投研</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
 <script>
   function render(){
     var isYaowen = window.location.hash === '#yaowen';
@@ -742,7 +775,10 @@
     var isGongzhonghao = window.location.hash === '#gongzhonghao';
     var isGzhDaofeng = window.location.hash === '#gongzhonghao-daofeng';
     var isGzhAigujun = window.location.hash === '#gongzhonghao-aigujun';
-    document.getElementById('view-home').hidden = isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun;
+    var isGzhXuxiaoming = window.location.hash === '#gongzhonghao-xuxiaoming';
+    var isGzhJianfang = window.location.hash === '#gongzhonghao-jianfang';
+    var isGzhMeisen = window.location.hash === '#gongzhonghao-meisen';
+    document.getElementById('view-home').hidden = isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-quanqiu').hidden = !isQuanqiu;
     document.getElementById('view-gushi').hidden = !isGushi;
@@ -752,7 +788,10 @@
     document.getElementById('view-gongzhonghao').hidden = !isGongzhonghao;
     document.getElementById('view-gongzhonghao-daofeng').hidden = !isGzhDaofeng;
     document.getElementById('view-gongzhonghao-aigujun').hidden = !isGzhAigujun;
-    if (isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun) { window.scrollTo(0, 0); }
+    document.getElementById('view-gongzhonghao-xuxiaoming').hidden = !isGzhXuxiaoming;
+    document.getElementById('view-gongzhonghao-jianfang').hidden = !isGzhJianfang;
+    document.getElementById('view-gongzhonghao-meisen').hidden = !isGzhMeisen;
+    if (isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
