@@ -698,6 +698,14 @@
         <li><a href="#gongzhonghao-xuxiaoming">徐小明<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-jianfang">简放<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-meisen">梅森投研<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-maobidao">猫笔刀<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-fupange">复盘哥<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-chenxiaoqun">陈小群周策略<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-huaerjiejianwen">华尔街见闻<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-caijingzaocan">财经早餐<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-niutanqin">牛弹琴<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-fantong">饭统戴老板<time>历史文章 ›</time></a></li>
+        <li><a href="#gongzhonghao-shoulouchu">兽楼处<time>历史文章 ›</time></a></li>
       </ul>
       <div class="gzh-sec">二、最新文章</div>
       <!-- 最新文章：保留昨天和今天的文章，前天的去掉；排列 时间 / 公众号名称 / 文章名称 -->
@@ -764,6 +772,86 @@
     </main>
   </div>
 
+  <!-- 猫笔刀 历史文章 -->
+  <div id="view-gongzhonghao-maobidao" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>猫笔刀</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 复盘哥 历史文章 -->
+  <div id="view-gongzhonghao-fupange" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>复盘哥</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 陈小群周策略 历史文章 -->
+  <div id="view-gongzhonghao-chenxiaoqun" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>陈小群周策略</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 华尔街见闻 历史文章 -->
+  <div id="view-gongzhonghao-huaerjiejianwen" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>华尔街见闻</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 财经早餐 历史文章 -->
+  <div id="view-gongzhonghao-caijingzaocan" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>财经早餐</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 牛弹琴 历史文章 -->
+  <div id="view-gongzhonghao-niutanqin" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>牛弹琴</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 饭统戴老板 历史文章 -->
+  <div id="view-gongzhonghao-fantong" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>饭统戴老板</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
+  <!-- 兽楼处 历史文章 -->
+  <div id="view-gongzhonghao-shoulouchu" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
+      <h1>兽楼处</h1>
+      <p class="sub">历史文章 · 点标题打开原文</p>
+      <p class="gzh-empty">暂无收录文章</p>
+    </main>
+  </div>
+
 <script>
   function render(){
     var isYaowen = window.location.hash === '#yaowen';
@@ -778,7 +866,15 @@
     var isGzhXuxiaoming = window.location.hash === '#gongzhonghao-xuxiaoming';
     var isGzhJianfang = window.location.hash === '#gongzhonghao-jianfang';
     var isGzhMeisen = window.location.hash === '#gongzhonghao-meisen';
-    document.getElementById('view-home').hidden = isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen;
+    var isGzhMaobidao = window.location.hash === '#gongzhonghao-maobidao';
+    var isGzhFupange = window.location.hash === '#gongzhonghao-fupange';
+    var isGzhChenxiaoqun = window.location.hash === '#gongzhonghao-chenxiaoqun';
+    var isGzhHuaerjiejianwen = window.location.hash === '#gongzhonghao-huaerjiejianwen';
+    var isGzhCaijingzaocan = window.location.hash === '#gongzhonghao-caijingzaocan';
+    var isGzhNiutanqin = window.location.hash === '#gongzhonghao-niutanqin';
+    var isGzhFantong = window.location.hash === '#gongzhonghao-fantong';
+    var isGzhShoulouchu = window.location.hash === '#gongzhonghao-shoulouchu';
+    document.getElementById('view-home').hidden = isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-quanqiu').hidden = !isQuanqiu;
     document.getElementById('view-gushi').hidden = !isGushi;
@@ -791,7 +887,15 @@
     document.getElementById('view-gongzhonghao-xuxiaoming').hidden = !isGzhXuxiaoming;
     document.getElementById('view-gongzhonghao-jianfang').hidden = !isGzhJianfang;
     document.getElementById('view-gongzhonghao-meisen').hidden = !isGzhMeisen;
-    if (isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen) { window.scrollTo(0, 0); }
+    document.getElementById('view-gongzhonghao-maobidao').hidden = !isGzhMaobidao;
+    document.getElementById('view-gongzhonghao-fupange').hidden = !isGzhFupange;
+    document.getElementById('view-gongzhonghao-chenxiaoqun').hidden = !isGzhChenxiaoqun;
+    document.getElementById('view-gongzhonghao-huaerjiejianwen').hidden = !isGzhHuaerjiejianwen;
+    document.getElementById('view-gongzhonghao-caijingzaocan').hidden = !isGzhCaijingzaocan;
+    document.getElementById('view-gongzhonghao-niutanqin').hidden = !isGzhNiutanqin;
+    document.getElementById('view-gongzhonghao-fantong').hidden = !isGzhFantong;
+    document.getElementById('view-gongzhonghao-shoulouchu').hidden = !isGzhShoulouchu;
+    if (isYaowen || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
