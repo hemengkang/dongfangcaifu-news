@@ -118,6 +118,11 @@
   }
   /* ---------- 公众号最新消息页：一、公众号消息（账号列表）二、最新文章（时间 / 公众号名称 / 文章名称） ---------- */
   .gzh-sec{font-size:18px;font-weight:800;margin:22px 0 4px}
+  .gzh-grid{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gzh-grid li{border:1px solid var(--line);border-radius:10px}
+  .gzh-grid a{display:block;padding:16px 4px;text-align:center;color:var(--text);font-size:16px;font-weight:600;line-height:1.4;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .gzh-grid a:active{opacity:.6}
+  .gzh-grid time{display:block;margin-top:4px;font-size:12px;font-weight:400;color:var(--muted)}
   .gzh-empty{font-size:14px;color:var(--muted);padding:10px 0}
   .gzh-latest{width:100%;border-collapse:collapse;margin-top:6px}
   .gzh-latest th,.gzh-latest td{padding:11px 8px 11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
@@ -692,7 +697,7 @@
       <h1>公众号最新消息</h1>
       <p class="sub">每2小时更新 · 点文章名称打开微信原文</p>
       <div class="gzh-sec">一、公众号消息</div>
-      <ul class="title-list">
+      <ul class="gzh-grid">
         <li><a href="#gongzhonghao-daofeng">刀锋2020<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-aigujun">爱股君2020<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-xuxiaoming">徐小明<time>历史文章 ›</time></a></li>
