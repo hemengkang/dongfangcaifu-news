@@ -263,7 +263,8 @@
       <a class="plain-link" href="#gushi">全球股市</a><br>
       <a class="plain-link" href="#qihuo">期货情况</a><br>
       <a class="plain-link" href="#shijian">2027年重大事件</a><br>
-      <a class="plain-link" href="#zhangting">A股涨停板分析</a>
+      <a class="plain-link" href="#zhangting">A股涨停板分析</a><br>
+      <a class="plain-link" href="#jishu">技术选股</a>
     </main>
   </div>
 
@@ -1173,6 +1174,15 @@
     </main>
   </div>
 
+  <!-- 技术选股页：Parker 手动维护 -->
+  <div id="view-jishu" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>技术选股</h1>
+      <div class="gzh-sec">一、对子底股票：</div>
+    </main>
+  </div>
+
 <script>
   function render(){
     var isYaowen = window.location.hash === '#yaowen';
@@ -1197,7 +1207,8 @@
     var isGzhNiutanqin = window.location.hash === '#gongzhonghao-niutanqin';
     var isGzhFantong = window.location.hash === '#gongzhonghao-fantong';
     var isGzhShoulouchu = window.location.hash === '#gongzhonghao-shoulouchu';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu;
+    var isJishu = window.location.hash === '#jishu';
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -1220,7 +1231,8 @@
     document.getElementById('view-gongzhonghao-niutanqin').hidden = !isGzhNiutanqin;
     document.getElementById('view-gongzhonghao-fantong').hidden = !isGzhFantong;
     document.getElementById('view-gongzhonghao-shoulouchu').hidden = !isGzhShoulouchu;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu) { window.scrollTo(0, 0); }
+    document.getElementById('view-jishu').hidden = !isJishu;
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
