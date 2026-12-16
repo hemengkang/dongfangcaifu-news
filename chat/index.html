@@ -70,7 +70,7 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
   <label for="invite">房间密码</label>
   <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入房间密码">
   <label for="nickname">昵称</label>
-  <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="例如：Parker">
+  <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="请标注你的名称，例如：阿强">
   <button class="primary" id="enter">进入聊天室</button>
   <div class="error" id="error"></div>
   <div class="tip">手机浏览器打开后，可通过浏览器菜单「添加到桌面 / 添加到主屏幕」，以后点图标进入。</div>
@@ -125,7 +125,10 @@ async function decJSON(blob){
 }
 $("enter").onclick=async()=>{
  const invite=$("invite").value.trim(), nickname=$("nickname").value.trim();
- if(!nickname){$("error").textContent="请先输入昵称。";return;}
+ if(!nickname){$("error").textContent="请先标注名称（昵称），不填不能进房聊天。";return;}
+ if(selectedRoom==="friends"&&["parker","Muse"].includes(nickname.trim().toLowerCase())){
+  $("error").textContent="这个名称不能用，请换一个自己的名称。";return;
+ }
  if(await sha256(invite)!==ROOMS[selectedRoom].hash){$("error").textContent="密码不对，请确认房间和密码。";return;}
  roomKey=await deriveKey(invite,selectedRoom);
  if(selectedRoom==="friends"){
