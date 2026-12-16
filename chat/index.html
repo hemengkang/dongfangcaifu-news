@@ -82,10 +82,20 @@ const ROOMS={
  self:{label:"主人私密",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"b7dd8a6c215e9a748e720efe99e92129121fe6b497bb673b264424e1f44ab0f9",salt:"uSbj5dqiqg6y23a96317Pw=="},
  friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857"}
 };
-const ACCOUNTS=/*ACCOUNTS-BEGIN*/[{"owner": true, "salt": "CtDKSkLOt/WPFy0t66wZAg==", "hash": "5d172e2ffb7c6647cfa1d460657c25e84466fdb8863430450c583a6d32fbd803", "iv": "a/d1QmtpWJgD7TKk", "data": "c9Z94OLMMmHgI/7IqwchnSl8C2QTvdzZJ5tsRavc+8+nUJIrlBiXBVQyJBEEIdT3LaVqX2H7d++v2BBWyTdVGDBbzKdq9NelBsU5otPUD0Zo3R0L6WTdKlqUc08Mpg=="}, {"owner": false, "salt": "mJdZX5yhU1F2k8TbA19H+Q==", "hash": "e066e1a9e80c01cf60fb7f554f590d514dbec685be94a7560460934168d0b4da", "iv": "Fc8w+o2FPDUezMSQ", "data": "tNb6t5Si9hD+yPiwaAR7RBYlOucyGk/Ue+xHTZTQNNhFLYLKapRA3Ei/vlth9KpWfY4GnHu76KKKGMKdQleWY3EEZqJzoTeRz0NmF89/oBjFl/TFS7OjxQ=="}, {"owner": false, "salt": "I5Y9vAHbgLr/F/q3PT+clA==", "hash": "1e385e00db98ebf3cf12496eacb9c35b7122018d52b955526982f8cd0e67f8f5", "iv": "tNysaNl0mX0I1qQD", "data": "fJSDxwWH2fbJIbOuUWt8WVhfExGbraxlS3XXTq15Vl7nw9U6f2IrOjcoyLvbzwuPYZjDjN/Q0Y+p/JuxEGniyaeXtMYwxGNYGOVcm6h7P89KY4BWnxwoxQ=="}, {"owner": false, "salt": "aflbCqpxfrntyM+VoM+1ew==", "hash": "b17a788c1956c99acd1c0cadbb4adf306664671c08342c6cc52936ac2c6c131b", "iv": "vt0iibmoVoBI80eP", "data": "7ZsOxxI8pJ3vZSqLI3HxiMB2PeXRS6U6pNcajSTcs43YxbAKVS1U3EfqOoWj9ylLIVPNzlkFIN4IB3kCzzo06TQIHlhd+xw1VBnzG/OtyLmiVLwBLfBU6w=="}]/*ACCOUNTS-END*/;
+const ACCOUNTS=/*ACCOUNTS-BEGIN*/[{"owner": true, "salt": "CtDKSkLOt/WPFy0t66wZAg==", "hash": "5d172e2ffb7c6647cfa1d460657c25e84466fdb8863430450c583a6d32fbd803", "iv": "a6tcGBnsNAZRdP+A", "data": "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"}, {"owner": false, "salt": "mJdZX5yhU1F2k8TbA19H+Q==", "hash": "e066e1a9e80c01cf60fb7f554f590d514dbec685be94a7560460934168d0b4da", "iv": "Fc8w+o2FPDUezMSQ", "data": "tNb6t5Si9hD+yPiwaAR7RBYlOucyGk/Ue+xHTZTQNNhFLYLKapRA3Ei/vlth9KpWfY4GnHu76KKKGMKdQleWY3EEZqJzoTeRz0NmF89/oBjFl/TFS7OjxQ=="}, {"owner": false, "salt": "I5Y9vAHbgLr/F/q3PT+clA==", "hash": "1e385e00db98ebf3cf12496eacb9c35b7122018d52b955526982f8cd0e67f8f5", "iv": "tNysaNl0mX0I1qQD", "data": "fJSDxwWH2fbJIbOuUWt8WVhfExGbraxlS3XXTq15Vl7nw9U6f2IrOjcoyLvbzwuPYZjDjN/Q0Y+p/JuxEGniyaeXtMYwxGNYGOVcm6h7P89KY4BWnxwoxQ=="}, {"owner": false, "salt": "aflbCqpxfrntyM+VoM+1ew==", "hash": "b17a788c1956c99acd1c0cadbb4adf306664671c08342c6cc52936ac2c6c131b", "iv": "vt0iibmoVoBI80eP", "data": "7ZsOxxI8pJ3vZSqLI3HxiMB2PeXRS6U6pNcajSTcs43YxbAKVS1U3EfqOoWj9ylLIVPNzlkFIN4IB3kCzzo06TQIHlhd+xw1VBnzG/OtyLmiVLwBLfBU6w=="}, {"owner": false, "salt": "p+4r/C2iCSwA+m2Lk5q2yQ==", "hash": "6e3f7ea2374e31b24d974cb643522637b3ebc4813848c8afa599b97c68e71011", "iv": "+IltOGfsoV/+aNKf", "data": "k/CmAu8cxmL2MrXLMLu70PUO50woW56DPmXTjRCw1Yuj9VpAHOMl+yBEUI5N9V5qwAycv4L8A1wU6PJiYSYN8pGaFUn9n8xRst6xOX5kuYTxRICPDa3rUzMTIn+BpHp6"}, {"owner": false, "salt": "6+akcW27EU/O9hSiuaJSaw==", "hash": "69cde7320edf6cad243a3b03505f2448cef5e35881dd995922f2408380835cfe", "iv": "JUwHa6/q6YyIhAOn", "data": "ZRF69VDLhly/CCldIFxz80MMjwOW+RvX7pbdY5MzzHFs2nM/0LYDGaU1txVZjULE6LCm2qSrXkATQCTLxobmRGvP3rs43wvbY7+KGAAPEodex3Pk/bS1JRYBQiVkKgsy"}]/*ACCOUNTS-END*/;
+const OWNER_PUB=/*OWNERPUB-BEGIN*/"-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq0fSTp2SPCTquai2hH4I
+YCI+WMJq9Nr3Su88o5J9SZbInTnHQ12BKHxtras0yydnGL7X2NPuHKsq3gNGDad9
+HkmeLzduDznYnXQzgkxP+mhNuWC3tIg4tzfT6fAmKxwgOITxgUsGtlkAxBqLCerD
+UPNVrecM4YKWCGUYkw24vdS9CjWecH9GUN46ROA2MhTIDmXtxg4nm80vZaJkUNdC
+dLcxsZN2/easJtu+VfC8V0bduCmZ9ueQ6k/ZxHTBR6cZRBdjE/xNOHvVB7fawNPq
+yw6V7rHBjMpcYTKlqW2Y+HorXoFp4pXEbSOucYwq+QkphCAyaYpArDdC9i/1VMru
+EQIDAQAB
+-----END PUBLIC KEY-----
+"/*OWNERPUB-END*/;
 const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5, MAX_DEVICES=2;
 const OWNER_NAMES=["ai","主人","康浓宝宝"];
-let selectedRoom="self", session=null, messages=[], timer=null, sending=false;
+let selectedRoom="self", session=null, messages=[], timer=null, sending=false, me=null;
 const $=id=>document.getElementById(id);
 document.querySelectorAll(".room").forEach(btn=>btn.onclick=()=>{
  selectedRoom=btn.dataset.room;
@@ -112,11 +122,37 @@ async function loginAccount(pw){
    const wk=await deriveKeySalt(pw,acc.salt);
    const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(acc.iv)},wk,b64d(acc.data));
    const info=JSON.parse(new TextDecoder().decode(buf));
-   roomKey=await crypto.subtle.importKey("raw",b64d(info.rk),{name:"AES-GCM"},false,["encrypt","decrypt"]);
-   return {...info,salt:acc.salt};
+   return {...info,salt:acc.salt,ownerFlag:!!acc.owner};
   }catch(e){}
  }
  return null;
+}
+async function deriveAk(pw,salt){
+ const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt+":ak"),iterations:100000,hash:"SHA-256"},km,256);
+ const key=await crypto.subtle.importKey("raw",bits,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+ return {key,b64:b64e(bits)};
+}
+async function subkeyOf(salt){return "cw-f-"+(await sha256(salt+":sub")).slice(0,32);}
+async function heldkeyOf(salt){return "cw-h-"+(await sha256(salt+":held")).slice(0,32);}
+async function akwrapKeyOf(salt){return "cw-w-"+(await sha256(salt+":akwrap")).slice(0,32);}
+function pemDer(pem){return b64d(pem.replace(/-----[^-]+-----/g,"").replace(/\s/g,""));}
+async function setupFriends(info,pw){
+ const ak=await deriveAk(pw,info.salt);
+ me={name:info.name,owner:!!info.ownerFlag,salt:info.salt,akKey:ak.key,akB64:ak.b64,
+     subkey:await subkeyOf(info.salt),heldkey:await heldkeyOf(info.salt)};
+ if(me.owner){
+  me.memkey=await crypto.subtle.importKey("raw",b64d(info.memkey),{name:"AES-GCM"},false,["encrypt","decrypt"]);
+  me.privkey=await crypto.subtle.importKey("pkcs8",pemDer(info.privkey),{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);
+  me.archived=Array.isArray(info.archived)?info.archived:[];
+ }else{
+  // 把自己的账号密钥用主人公钥包裹存中转，主人/AI 才能读到我的子房间
+  try{
+   const pub=await crypto.subtle.importKey("spki",pemDer(OWNER_PUB),{name:"RSA-OAEP",hash:"SHA-256"},false,["encrypt"]);
+   const ct=await crypto.subtle.encrypt({name:"RSA-OAEP"},pub,new TextEncoder().encode(ak.b64));
+   await putJSON("https://kvdb.io/"+BUCKET+"/"+await akwrapKeyOf(info.salt),{v:2,data:b64e(ct)});
+  }catch(e){}
+ }
 }
 async function encJSON(obj,key){
  const iv=crypto.getRandomValues(new Uint8Array(12));
@@ -173,6 +209,7 @@ $("enter").onclick=async()=>{
    if(!await checkDevice("friends",invite,info.salt)){$("error").textContent="已达上限";return;}
   }catch(e){$("error").textContent="连接失败";return;}
   $("error").textContent="";
+  await setupFriends(info,invite);
   session={room:"friends",nickname:info.name,invite};
  }else{
   if(!invite){$("error").textContent="请输入密码";return;}
@@ -187,14 +224,14 @@ $("enter").onclick=async()=>{
  showChat();
 };
 $("leave").onclick=()=>{
- localStorage.removeItem("chatwang-session");session=null;messages=[];
+ localStorage.removeItem("chatwang-session");session=null;me=null;messages=[];
  clearInterval(timer);$("chat").style.display="none";$("login").style.display="block";$("leave").style.display="none";
 };
 function showChat(){
  $("login").style.display="none";$("chat").style.display="flex";$("leave").style.display="block";
  showMembers();refresh(true);clearInterval(timer);timer=setInterval(()=>{refresh(false);showMembers();},20000);
 }
-function endpoint(){return "https://kvdb.io/"+BUCKET+"/"+ROOMS[session.room].key;}
+function endpoint(){return "https://kvdb.io/"+BUCKET+"/"+(session.room==="friends"&&me?me.subkey:ROOMS[session.room].key);}
 function membersEndpoint(){return "https://kvdb.io/"+BUCKET+"/"+MEMBERS_KEY;}
 function isOwner(name){return OWNER_NAMES.includes(name.trim().toLowerCase());}
 async function fetchMembers(){
@@ -202,11 +239,11 @@ async function fetchMembers(){
  if(res.status===404)return [];
  if(!res.ok)throw new Error("");
  const text=await res.text(); if(!text.trim())return [];
- const data=await decJSON(JSON.parse(text)); return Array.isArray(data)?data.filter(x=>typeof x==="string"&&!isOwner(x)):[];
+ const data=await decJSON(JSON.parse(text),me.memkey); return Array.isArray(data)?data.filter(x=>typeof x==="string"&&!isOwner(x)):[];
 }
 async function showMembers(){
  const bar=$("members");
- if(!session||session.room!=="friends"){bar.style.display="none";return;}
+ if(!session||session.room!=="friends"||!me||!me.owner){bar.style.display="none";return;}
  try{
   const members=await fetchMembers();
   bar.style.display="block";
@@ -224,27 +261,62 @@ async function putJSON(url,data){
  const res=await fetch(url+"?ttl="+TTL,{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
  if(!res.ok)throw new Error("发送失败");
 }
-async function fetchMessages(){
- const meta=await getJSON(endpoint()+"-meta");
- if(!meta||!meta.chunks){const d=await getJSON(endpoint());return decJSON(d);}
- const parts=await Promise.all([...Array(meta.chunks).keys()].map(async i=>decJSON(await getJSON(endpoint()+"-c"+i))));
+async function fetchKeyMessages(key,cryptoKey){
+ const meta=await getJSON("https://kvdb.io/"+BUCKET+"/"+key+"-meta");
+ if(!meta||!meta.chunks)return [];
+ const parts=await Promise.all([...Array(meta.chunks).keys()].map(async i=>decJSON(await getJSON("https://kvdb.io/"+BUCKET+"/"+key+"-c"+i),cryptoKey)));
  return parts.flatMap(d=>Array.isArray(d)?d:[]);
 }
-async function appendRemote(msg){
- const meta=await getJSON(endpoint()+"-meta");
- if(!meta||!meta.chunks){ // 旧版单key迁移为分片
-  const all=merge(await fetchMessages(),[msg]);let chunks=[[]],size=2;
-  for(const m of all){const n=new Blob([JSON.stringify(m)]).size+1;
-   if(chunks[chunks.length-1].length&&size+n>CHUNK_BYTES){chunks.push([]);size=2;}
-   chunks[chunks.length-1].push(m);size+=n;}
-  for(let i=0;i<chunks.length;i++)await putJSON(endpoint()+"-c"+i,await encJSON(chunks[i]));
-  await putJSON(endpoint()+"-meta",{chunks:chunks.length});return;
+async function fetchMessages(){
+ if(session.room==="self"){
+  const meta=await getJSON(endpoint()+"-meta");
+  if(!meta||!meta.chunks){const d=await getJSON(endpoint());return decJSON(d);}
+  const parts=await Promise.all([...Array(meta.chunks).keys()].map(async i=>decJSON(await getJSON(endpoint()+"-c"+i))));
+  return parts.flatMap(d=>Array.isArray(d)?d:[]);
  }
- const last=meta.chunks-1, chunk=await decJSON(await getJSON(endpoint()+"-c"+last));
- if(chunk.some(m=>m.id===msg.id))return;
- const merged=merge(chunk,[msg]);
- if(new Blob([JSON.stringify(merged)]).size<=CHUNK_BYTES)await putJSON(endpoint()+"-c"+last,await encJSON(merged));
- else{await putJSON(endpoint()+"-c"+(last+1),await encJSON([msg]));await putJSON(endpoint()+"-meta",{chunks:last+2});}
+ if(!me.owner)return fetchKeyMessages(me.subkey,me.akKey);
+ // 主人：聚合自己的 + 各朋友子房间/托管区
+ let out=(await fetchKeyMessages(me.subkey,me.akKey)).map(m=>({...m,for:m.for||me.name}));
+ const entries=ACCOUNTS.filter(a=>!a.owner).map(a=>({salt:a.salt}));
+ for(const a of me.archived)entries.push({salt:a.salt,name:a.name,ak:a.ak});
+ for(const e of entries){
+  try{
+   let akKey=null;
+   if(e.ak)akKey=await crypto.subtle.importKey("raw",b64d(e.ak),{name:"AES-GCM"},false,["encrypt","decrypt"]);
+   else{
+    const blob=await getJSON("https://kvdb.io/"+BUCKET+"/"+await akwrapKeyOf(e.salt));
+    if(blob&&blob.data){
+     const pt=await crypto.subtle.decrypt({name:"RSA-OAEP"},me.privkey,b64d(blob.data));
+     akKey=await crypto.subtle.importKey("raw",b64d(new TextDecoder().decode(pt)),{name:"AES-GCM"},false,["encrypt","decrypt"]);
+    }
+   }
+   if(akKey)out=out.concat((await fetchKeyMessages(await subkeyOf(e.salt),akKey)).map(m=>({...m,for:m.for||e.name||""})));
+  }catch(err){}
+  try{
+   out=out.concat((await fetchKeyMessages(await heldkeyOf(e.salt),me.akKey)).map(m=>({...m,for:m.for||e.name||""})));
+  }catch(err){}
+ }
+ return merge(out,[]);
+}
+async function appendRemote(msg){
+ const key=session.room==="friends"?me.akKey:roomKey;
+ const meta=await getJSON(endpoint()+"-meta");
+ if(!meta||!meta.chunks){
+  await putJSON(endpoint()+"-c0",await encJSON([msg],key));
+  await putJSON(endpoint()+"-meta",{chunks:1});
+ }else{
+  const last=meta.chunks-1, chunk=await decJSON(await getJSON(endpoint()+"-c"+last),key);
+  if(!chunk.some(m=>m.id===msg.id)){
+   const merged=merge(chunk,[msg]);
+   if(new Blob([JSON.stringify(merged)]).size<=CHUNK_BYTES)await putJSON(endpoint()+"-c"+last,await encJSON(merged,key));
+   else{await putJSON(endpoint()+"-c"+(last+1),await encJSON([msg],key));await putJSON(endpoint()+"-meta",{chunks:last+2});}
+  }
+ }
+ if(session.room==="friends"){ // 活动信号（旧 key 不再存内容）
+  const act="https://kvdb.io/"+BUCKET+"/"+ROOMS.friends.key;
+  await putJSON(act+"-meta",{chunks:1,v:2});
+  await putJSON(act+"-c0",{v:2,ts:Date.now(),id:msg.id});
+ }
 }
 function merge(a,b){
  const map=new Map();
@@ -279,7 +351,8 @@ function render(force){
   const row=document.createElement("div");row.className="row"+(isMe?" me":isAI?" ai":"");
   const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=isAI?"AI":([...showName][0]||"?");
   const wrap=document.createElement("div");wrap.className="wrap";
-  const meta=document.createElement("div");meta.className="meta";meta.textContent=showName+" · "+fmtTime(m.ts);
+  const meta=document.createElement("div");meta.className="meta";
+  meta.textContent=showName+(isAI&&me&&me.owner&&m.for?" · 回复"+m.for:"")+" · "+fmtTime(m.ts);
   const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=m.text;
   wrap.append(meta,bubble);row.append(avatar,wrap);box.appendChild(row);
  });
@@ -354,7 +427,7 @@ try{
  const saved=JSON.parse(localStorage.getItem("chatwang-session")||"null");
  if(saved&&ROOMS[saved.room]&&saved.nickname&&saved.invite){session=saved;selectedRoom=saved.room;
   if(saved.room==="friends"){loginAccount(saved.invite).then(async info=>{
-    if(info&&await checkDevice("friends",saved.invite,info.salt).catch(()=>false)){session.nickname=info.name;showChat();}
+    if(info&&await checkDevice("friends",saved.invite,info.salt).catch(()=>false)){session.nickname=info.name;await setupFriends(info,saved.invite);showChat();}
     else localStorage.removeItem("chatwang-session");});}
   else deriveKey(saved.invite,"self").then(async k=>{roomKey=k;
     if(await checkDevice("self",saved.invite,ROOMS.self.salt).catch(()=>false))showChat();
