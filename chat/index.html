@@ -83,7 +83,7 @@ const ROOMS={
  friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857"}
 };
 const ACCOUNTS=/*ACCOUNTS-BEGIN*/[{"owner": true, "salt": "CtDKSkLOt/WPFy0t66wZAg==", "hash": "5d172e2ffb7c6647cfa1d460657c25e84466fdb8863430450c583a6d32fbd803", "iv": "a/d1QmtpWJgD7TKk", "data": "c9Z94OLMMmHgI/7IqwchnSl8C2QTvdzZJ5tsRavc+8+nUJIrlBiXBVQyJBEEIdT3LaVqX2H7d++v2BBWyTdVGDBbzKdq9NelBsU5otPUD0Zo3R0L6WTdKlqUc08Mpg=="}, {"owner": false, "salt": "mJdZX5yhU1F2k8TbA19H+Q==", "hash": "e066e1a9e80c01cf60fb7f554f590d514dbec685be94a7560460934168d0b4da", "iv": "Fc8w+o2FPDUezMSQ", "data": "tNb6t5Si9hD+yPiwaAR7RBYlOucyGk/Ue+xHTZTQNNhFLYLKapRA3Ei/vlth9KpWfY4GnHu76KKKGMKdQleWY3EEZqJzoTeRz0NmF89/oBjFl/TFS7OjxQ=="}, {"owner": false, "salt": "I5Y9vAHbgLr/F/q3PT+clA==", "hash": "1e385e00db98ebf3cf12496eacb9c35b7122018d52b955526982f8cd0e67f8f5", "iv": "tNysaNl0mX0I1qQD", "data": "fJSDxwWH2fbJIbOuUWt8WVhfExGbraxlS3XXTq15Vl7nw9U6f2IrOjcoyLvbzwuPYZjDjN/Q0Y+p/JuxEGniyaeXtMYwxGNYGOVcm6h7P89KY4BWnxwoxQ=="}, {"owner": false, "salt": "aflbCqpxfrntyM+VoM+1ew==", "hash": "b17a788c1956c99acd1c0cadbb4adf306664671c08342c6cc52936ac2c6c131b", "iv": "vt0iibmoVoBI80eP", "data": "7ZsOxxI8pJ3vZSqLI3HxiMB2PeXRS6U6pNcajSTcs43YxbAKVS1U3EfqOoWj9ylLIVPNzlkFIN4IB3kCzzo06TQIHlhd+xw1VBnzG/OtyLmiVLwBLfBU6w=="}]/*ACCOUNTS-END*/;
-const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
+const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5, MAX_DEVICES=2;
 const OWNER_NAMES=["ai","主人","康浓宝宝"];
 let selectedRoom="self", session=null, messages=[], timer=null, sending=false;
 const $=id=>document.getElementById(id);
@@ -113,23 +113,54 @@ async function loginAccount(pw){
    const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(acc.iv)},wk,b64d(acc.data));
    const info=JSON.parse(new TextDecoder().decode(buf));
    roomKey=await crypto.subtle.importKey("raw",b64d(info.rk),{name:"AES-GCM"},false,["encrypt","decrypt"]);
-   return info;
+   return {...info,salt:acc.salt};
   }catch(e){}
  }
  return null;
 }
-async function encJSON(obj){
+async function encJSON(obj,key){
  const iv=crypto.getRandomValues(new Uint8Array(12));
- const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},roomKey,new TextEncoder().encode(JSON.stringify(obj)));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key||roomKey,new TextEncoder().encode(JSON.stringify(obj)));
  return {enc:1,iv:b64e(iv),data:b64e(ct)};
 }
-async function decJSON(blob){
+async function decJSON(blob,key){
  if(Array.isArray(blob))return blob;
  if(blob&&blob.enc){
-  const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},roomKey,b64d(blob.data));
+  const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},key||roomKey,b64d(blob.data));
   return JSON.parse(new TextDecoder().decode(buf));
  }
  return [];
+}
+function deviceId(){
+ let id=localStorage.getItem("chatwang-device-id");
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2));localStorage.setItem("chatwang-device-id",id);}
+ return id;
+}
+async function publicIP(){
+ try{
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),3000);
+  const res=await fetch("https://api.ipify.org?format=json",{signal:ctl.signal,cache:"no-store"});
+  const data=await res.json();return typeof data.ip==="string"?data.ip:"";
+ }catch(e){return "";}
+}
+function decideDevices(list,id,ip,now){
+ const devices=Array.isArray(list)?list.filter(d=>d&&typeof d.id==="string"):[];
+ const found=devices.find(d=>d.id===id);
+ if(found){found.ip=ip||found.ip||"";found.ts=now;return {ok:true,list:devices,changed:true};}
+ if(devices.length>=MAX_DEVICES)return {ok:false,list:devices,changed:false};
+ devices.push({id,ip:ip||"",ts:now});
+ return {ok:true,list:devices,changed:true};
+}
+async function checkDevice(room,pw,salt){
+ const key=await deriveKeySalt(pw,salt);
+ const storeKey="cw-dev-"+await sha256(salt+":devices");
+ const url="https://kvdb.io/"+BUCKET+"/"+storeKey;
+ let list=[];
+ const blob=await getJSON(url);
+ if(blob)list=await decJSON(blob,key);
+ const result=decideDevices(list,deviceId(),await publicIP(),Date.now());
+ if(result.ok&&result.changed)await putJSON(url,await encJSON(result.list,key));
+ return result.ok;
 }
 $("enter").onclick=async()=>{
  const invite=$("invite").value.trim();
@@ -138,12 +169,18 @@ $("enter").onclick=async()=>{
   $("error").textContent="";
   const info=await loginAccount(invite);
   if(!info){$("error").textContent="密码不对";return;}
+  try{
+   if(!await checkDevice("friends",invite,info.salt)){$("error").textContent="已达上限";return;}
+  }catch(e){$("error").textContent="连接失败";return;}
   $("error").textContent="";
   session={room:"friends",nickname:info.name,invite};
  }else{
   if(!invite){$("error").textContent="请输入密码";return;}
   if(await sha256(invite)!==ROOMS.self.hash){$("error").textContent="密码不对";return;}
   roomKey=await deriveKey(invite,"self");
+  try{
+   if(!await checkDevice("self",invite,ROOMS.self.salt)){$("error").textContent="已达上限";return;}
+  }catch(e){$("error").textContent="连接失败";return;}
   session={room:"self",nickname:"康浓宝宝",invite};
  }
  localStorage.setItem("chatwang-session",JSON.stringify(session));
@@ -316,8 +353,12 @@ $("voice").onclick=()=>{
 try{
  const saved=JSON.parse(localStorage.getItem("chatwang-session")||"null");
  if(saved&&ROOMS[saved.room]&&saved.nickname&&saved.invite){session=saved;selectedRoom=saved.room;
-  if(saved.room==="friends"){loginAccount(saved.invite).then(info=>{if(info){session.nickname=info.name;showChat();}else localStorage.removeItem("chatwang-session");});}
-  else deriveKey(saved.invite,"self").then(k=>{roomKey=k;showChat();});}
+  if(saved.room==="friends"){loginAccount(saved.invite).then(async info=>{
+    if(info&&await checkDevice("friends",saved.invite,info.salt).catch(()=>false)){session.nickname=info.name;showChat();}
+    else localStorage.removeItem("chatwang-session");});}
+  else deriveKey(saved.invite,"self").then(async k=>{roomKey=k;
+    if(await checkDevice("self",saved.invite,ROOMS.self.salt).catch(()=>false))showChat();
+    else localStorage.removeItem("chatwang-session");});}
 }catch(e){}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
