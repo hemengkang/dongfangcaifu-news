@@ -91,7 +91,7 @@ const ROOMS={
  friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d",salt:"pQ1c8oBwk6jNvs/LyZ23cw=="}
 };
 const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
-const OWNER_NAMES=["parker","Muse"];
+const OWNER_NAMES=["parker","Muse","主人"]; // 房主昵称「主人」不登记、不占5个朋友名额
 let selectedRoom="self", session=null, messages=[], timer=null, sending=false;
 const $=id=>document.getElementById(id);
 document.querySelectorAll(".room").forEach(btn=>btn.onclick=()=>{
@@ -161,7 +161,7 @@ async function fetchMembers(){
  if(res.status===404)return [];
  if(!res.ok)throw new Error("成员读取失败 "+res.status);
  const text=await res.text(); if(!text.trim())return [];
- const data=await decJSON(JSON.parse(text)); return Array.isArray(data)?data.filter(x=>typeof x==="string"):[];
+ const data=await decJSON(JSON.parse(text)); return Array.isArray(data)?data.filter(x=>typeof x==="string"&&!isOwner(x)):[];
 }
 async function ensureMember(nickname){
  if(isOwner(nickname))return true;
@@ -183,7 +183,7 @@ async function showMembers(){
  try{
   const members=await fetchMembers();
   bar.style.display="block";
-  bar.textContent="AI分析成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（Parker 和 Muse 不占名额）";
+  bar.textContent="AI分析成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（主人 和 Muse 不占名额）";
  }catch(e){bar.style.display="block";bar.textContent="AI分析成员读取失败，稍后自动重试";}
 }
 const TTL=315360000, CHUNK_BYTES=8000; // 消息永久保留，除非 Parker 要求清理；kvdb单值上限16KB故分片
