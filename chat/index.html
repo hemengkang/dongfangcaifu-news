@@ -61,14 +61,14 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 <section id="login">
  <div class="card">
   <h2>进入聊天室</h2>
-  <p>选房间，输入邀请码和昵称即可，不用注册账号。</p>
+  <p>选房间，输入房间密码和昵称即可。聊天记录加密存储，外人读不到，不用注册账号。</p>
   <label>选择房间</label>
   <div class="rooms">
    <button class="room active" data-room="self"><b>主人私密</b><span>只有 Parker 和 Muse</span></button>
    <button class="room" data-room="friends"><b>AI分析</b><span>Parker、朋友和 Muse</span></button>
   </div>
-  <label for="invite">邀请码</label>
-  <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入邀请码">
+  <label for="invite">房间密码</label>
+  <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入房间密码">
   <label for="nickname">昵称</label>
   <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="例如：Parker">
   <button class="primary" id="enter">进入聊天室</button>
@@ -87,8 +87,8 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 <script>
 const BUCKET="5tbMrs6emeqwJcv7Cb3Wpz";
 const ROOMS={
- self:{label:"主人私密",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"86618dead4b0d6bb47d327de127bf227236c1f7f0766d56d8dba97dadd090822"},
- friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d"}
+ self:{label:"主人私密",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"b7dd8a6c215e9a748e720efe99e92129121fe6b497bb673b264424e1f44ab0f9",salt:"uSbj5dqiqg6y23a96317Pw=="},
+ friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d",salt:"pQ1c8oBwk6jNvs/LyZ23cw=="}
 };
 const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
 const OWNER_NAMES=["parker","Muse"];
@@ -103,10 +103,31 @@ async function sha256(text){
  const data=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
  return [...new Uint8Array(data)].map(x=>x.toString(16).padStart(2,"0")).join("");
 }
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+let roomKey=null;
+async function deriveKey(pw,room){
+ const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(ROOMS[room].salt),iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function encJSON(obj){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},roomKey,new TextEncoder().encode(JSON.stringify(obj)));
+ return {enc:1,iv:b64e(iv),data:b64e(ct)};
+}
+async function decJSON(blob){
+ if(Array.isArray(blob))return blob;
+ if(blob&&blob.enc){
+  const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(blob.iv)},roomKey,b64d(blob.data));
+  return JSON.parse(new TextDecoder().decode(buf));
+ }
+ return [];
+}
 $("enter").onclick=async()=>{
  const invite=$("invite").value.trim(), nickname=$("nickname").value.trim();
  if(!nickname){$("error").textContent="请先输入昵称。";return;}
- if(await sha256(invite)!==ROOMS[selectedRoom].hash){$("error").textContent="邀请码不对，请确认房间和邀请码。";return;}
+ if(await sha256(invite)!==ROOMS[selectedRoom].hash){$("error").textContent="密码不对，请确认房间和密码。";return;}
+ roomKey=await deriveKey(invite,selectedRoom);
  if(selectedRoom==="friends"){
   $("error").textContent="正在确认AI分析名额…";
   try{
@@ -115,7 +136,7 @@ $("enter").onclick=async()=>{
   }catch(e){$("error").textContent="确认名额失败，请稍后再试。";return;}
   $("error").textContent="";
  }
- session={room:selectedRoom,nickname};
+ session={room:selectedRoom,nickname,invite};
  localStorage.setItem("chatwang-session",JSON.stringify(session));
  showChat();
 };
@@ -137,7 +158,7 @@ async function fetchMembers(){
  if(res.status===404)return [];
  if(!res.ok)throw new Error("成员读取失败 "+res.status);
  const text=await res.text(); if(!text.trim())return [];
- const data=JSON.parse(text); return Array.isArray(data)?data.filter(x=>typeof x==="string"):[];
+ const data=await decJSON(JSON.parse(text)); return Array.isArray(data)?data.filter(x=>typeof x==="string"):[];
 }
 async function ensureMember(nickname){
  if(isOwner(nickname))return true;
@@ -146,7 +167,7 @@ async function ensureMember(nickname){
   if(members.includes(nickname))return true;
   if(members.length>=MAX_FRIENDS)return false;
   const next=[...members,nickname];
-  const res=await fetch(membersEndpoint()+"?ttl=315360000",{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
+  const res=await fetch(membersEndpoint()+"?ttl=315360000",{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(await encJSON(next))});
   if(!res.ok)throw new Error("登记失败 "+res.status);
   const verify=await fetchMembers();
   if(verify.includes(nickname))return true;
@@ -162,7 +183,7 @@ async function showMembers(){
   bar.textContent="AI分析成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（Parker 和 Muse 不占名额）";
  }catch(e){bar.style.display="block";bar.textContent="AI分析成员读取失败，稍后自动重试";}
 }
-const TTL=315360000, CHUNK_BYTES=12000; // 消息永久保留，除非 Parker 要求清理；kvdb单值上限16KB故分片
+const TTL=315360000, CHUNK_BYTES=8000; // 消息永久保留，除非 Parker 要求清理；kvdb单值上限16KB故分片
 async function getJSON(url){
  const res=await fetch(url+"?t="+Date.now(),{cache:"no-store"});
  if(res.status===404)return null;
@@ -175,8 +196,8 @@ async function putJSON(url,data){
 }
 async function fetchMessages(){
  const meta=await getJSON(endpoint()+"-meta");
- if(!meta||!meta.chunks){const d=await getJSON(endpoint());return Array.isArray(d)?d:[];}
- const parts=await Promise.all([...Array(meta.chunks).keys()].map(i=>getJSON(endpoint()+"-c"+i)));
+ if(!meta||!meta.chunks){const d=await getJSON(endpoint());return decJSON(d);}
+ const parts=await Promise.all([...Array(meta.chunks).keys()].map(async i=>decJSON(await getJSON(endpoint()+"-c"+i))));
  return parts.flatMap(d=>Array.isArray(d)?d:[]);
 }
 async function appendRemote(msg){
@@ -186,14 +207,14 @@ async function appendRemote(msg){
   for(const m of all){const n=new Blob([JSON.stringify(m)]).size+1;
    if(chunks[chunks.length-1].length&&size+n>CHUNK_BYTES){chunks.push([]);size=2;}
    chunks[chunks.length-1].push(m);size+=n;}
-  for(let i=0;i<chunks.length;i++)await putJSON(endpoint()+"-c"+i,chunks[i]);
+  for(let i=0;i<chunks.length;i++)await putJSON(endpoint()+"-c"+i,await encJSON(chunks[i]));
   await putJSON(endpoint()+"-meta",{chunks:chunks.length});return;
  }
- const last=meta.chunks-1, chunk=await getJSON(endpoint()+"-c"+last)||[];
+ const last=meta.chunks-1, chunk=await decJSON(await getJSON(endpoint()+"-c"+last));
  if(chunk.some(m=>m.id===msg.id))return;
  const merged=merge(chunk,[msg]);
- if(new Blob([JSON.stringify(merged)]).size<=CHUNK_BYTES)await putJSON(endpoint()+"-c"+last,merged);
- else{await putJSON(endpoint()+"-c"+(last+1),[msg]);await putJSON(endpoint()+"-meta",{chunks:last+2});}
+ if(new Blob([JSON.stringify(merged)]).size<=CHUNK_BYTES)await putJSON(endpoint()+"-c"+last,await encJSON(merged));
+ else{await putJSON(endpoint()+"-c"+(last+1),await encJSON([msg]));await putJSON(endpoint()+"-meta",{chunks:last+2});}
 }
 function merge(a,b){
  const map=new Map();
@@ -304,7 +325,7 @@ $("voice").onclick=()=>{
 };
 try{
  const saved=JSON.parse(localStorage.getItem("chatwang-session")||"null");
- if(saved&&ROOMS[saved.room]&&saved.nickname){session=saved;selectedRoom=saved.room;showChat();}
+ if(saved&&ROOMS[saved.room]&&saved.nickname&&saved.invite){session=saved;selectedRoom=saved.room;deriveKey(saved.invite,saved.room).then(k=>{roomKey=k;showChat();});}
 }catch(e){}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
