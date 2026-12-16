@@ -61,7 +61,7 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 <section id="login">
  <div class="card">
   <h2>进入聊天室</h2>
-  <p>选房间，输入房间密码和昵称即可。聊天记录加密存储，外人读不到，不用注册账号。</p>
+  <p>主人私密输房间密码和昵称；AI分析只输分配给你的密码，系统会自动认出你的名称。聊天记录加密存储，外人读不到。</p>
   <label>选择房间</label>
   <div class="rooms">
    <button class="room active" data-room="self"><b>主人私密</b><span>只有 Parker 和 Muse</span></button>
@@ -69,8 +69,8 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
   </div>
   <label for="invite">房间密码</label>
   <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入房间密码">
-  <label for="nickname">昵称</label>
-  <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="请标注你的名称，例如：阿强">
+  <div id="nickrow"><label for="nickname">昵称</label>
+  <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="请标注你的名称，例如：阿强"></div>
   <button class="primary" id="enter">进入聊天室</button>
   <div class="error" id="error"></div>
   <div class="tip">手机浏览器打开后，可通过浏览器菜单「添加到桌面 / 添加到主屏幕」，以后点图标进入。</div>
@@ -88,8 +88,10 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 const BUCKET="5tbMrs6emeqwJcv7Cb3Wpz";
 const ROOMS={
  self:{label:"主人私密",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"b7dd8a6c215e9a748e720efe99e92129121fe6b497bb673b264424e1f44ab0f9",salt:"uSbj5dqiqg6y23a96317Pw=="},
- friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d",salt:"pQ1c8oBwk6jNvs/LyZ23cw=="}
+ friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857"}
 };
+// AI分析分配制账号：每条 {owner,salt,hash,iv,data}，data是用该账号密码加密包裹的房间密钥+名称，页面无明文密码/名称
+const ACCOUNTS=/*ACCOUNTS-BEGIN*/[{"owner": true, "salt": "CtDKSkLOt/WPFy0t66wZAg==", "hash": "5d172e2ffb7c6647cfa1d460657c25e84466fdb8863430450c583a6d32fbd803", "iv": "a/d1QmtpWJgD7TKk", "data": "c9Z94OLMMmHgI/7IqwchnSl8C2QTvdzZJ5tsRavc+8+nUJIrlBiXBVQyJBEEIdT3LaVqX2H7d++v2BBWyTdVGDBbzKdq9NelBsU5otPUD0Zo3R0L6WTdKlqUc08Mpg=="}]/*ACCOUNTS-END*/;
 const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
 const OWNER_NAMES=["parker","Muse","主人"]; // 房主昵称「主人」不登记、不占5个朋友名额
 let selectedRoom="self", session=null, messages=[], timer=null, sending=false;
@@ -97,6 +99,8 @@ const $=id=>document.getElementById(id);
 document.querySelectorAll(".room").forEach(btn=>btn.onclick=()=>{
  selectedRoom=btn.dataset.room;
  document.querySelectorAll(".room").forEach(x=>x.classList.toggle("active",x===btn));
+ $("nickrow").style.display=selectedRoom==="friends"?"none":"block";
+ $("invite").placeholder=selectedRoom==="friends"?"请输入分配给你的密码":"请输入房间密码";
  $("error").textContent="";
 });
 async function sha256(text){
@@ -106,9 +110,23 @@ async function sha256(text){
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 let roomKey=null;
-async function deriveKey(pw,room){
+async function deriveKey(pw,room){return deriveKeySalt(pw,ROOMS[room].salt);}
+async function deriveKeySalt(pw,salt){
  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
- return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(ROOMS[room].salt),iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64d(salt),iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function loginAccount(pw){
+ for(const acc of ACCOUNTS){
+  if(await sha256(acc.salt+":"+pw)!==acc.hash)continue;
+  try{
+   const wk=await deriveKeySalt(pw,acc.salt);
+   const buf=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(acc.iv)},wk,b64d(acc.data));
+   const info=JSON.parse(new TextDecoder().decode(buf));
+   roomKey=await crypto.subtle.importKey("raw",b64d(info.rk),{name:"AES-GCM"},false,["encrypt","decrypt"]);
+   return info;
+  }catch(e){}
+ }
+ return null;
 }
 async function encJSON(obj){
  const iv=crypto.getRandomValues(new Uint8Array(12));
@@ -124,22 +142,21 @@ async function decJSON(blob){
  return [];
 }
 $("enter").onclick=async()=>{
- const invite=$("invite").value.trim(), nickname=$("nickname").value.trim();
- if(!nickname){$("error").textContent="请先标注名称（昵称），不填不能进房聊天。";return;}
- if(selectedRoom==="friends"&&["parker","Muse"].includes(nickname.trim().toLowerCase())){
-  $("error").textContent="这个名称不能用，请换一个自己的名称。";return;
- }
- if(await sha256(invite)!==ROOMS[selectedRoom].hash){$("error").textContent="密码不对，请确认房间和密码。";return;}
- roomKey=await deriveKey(invite,selectedRoom);
+ const invite=$("invite").value.trim();
  if(selectedRoom==="friends"){
-  $("error").textContent="正在确认AI分析名额…";
-  try{
-   const ok=await ensureMember(nickname);
-   if(!ok){$("error").textContent="AI分析已满5人，不能再加了";return;}
-  }catch(e){$("error").textContent="确认名额失败，请稍后再试。";return;}
+  if(!invite){$("error").textContent="请输入分配给你的密码。";return;}
+  $("error").textContent="正在确认账号…";
+  const info=await loginAccount(invite);
+  if(!info){$("error").textContent="密码不对，没有这个账号，请确认后再输。";return;}
   $("error").textContent="";
+  session={room:"friends",nickname:info.name,invite};
+ }else{
+  const nickname=$("nickname").value.trim();
+  if(!nickname){$("error").textContent="请先标注名称（昵称），不填不能进房聊天。";return;}
+  if(await sha256(invite)!==ROOMS.self.hash){$("error").textContent="密码不对，请确认房间和密码。";return;}
+  roomKey=await deriveKey(invite,"self");
+  session={room:"self",nickname,invite};
  }
- session={room:selectedRoom,nickname,invite};
  localStorage.setItem("chatwang-session",JSON.stringify(session));
  showChat();
 };
@@ -163,28 +180,14 @@ async function fetchMembers(){
  const text=await res.text(); if(!text.trim())return [];
  const data=await decJSON(JSON.parse(text)); return Array.isArray(data)?data.filter(x=>typeof x==="string"&&!isOwner(x)):[];
 }
-async function ensureMember(nickname){
- if(isOwner(nickname))return true;
- for(let attempt=0;attempt<3;attempt++){
-  const members=await fetchMembers();
-  if(members.includes(nickname))return true;
-  if(members.length>=MAX_FRIENDS)return false;
-  const next=[...members,nickname];
-  const res=await fetch(membersEndpoint()+"?ttl=315360000",{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(await encJSON(next))});
-  if(!res.ok)throw new Error("登记失败 "+res.status);
-  const verify=await fetchMembers();
-  if(verify.includes(nickname))return true;
- }
- return false;
-}
 async function showMembers(){
  const bar=$("members");
  if(!session||session.room!=="friends"){bar.style.display="none";return;}
  try{
   const members=await fetchMembers();
   bar.style.display="block";
-  bar.textContent="AI分析成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（主人 和 Muse 不占名额）";
- }catch(e){bar.style.display="block";bar.textContent="AI分析成员读取失败，稍后自动重试";}
+  bar.textContent="AI分析朋友账号 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂未分配朋友账号）")+"（主人 和 Muse 不占名额）";
+ }catch(e){bar.style.display="block";bar.textContent="AI分析账号名单读取失败，稍后自动重试";}
 }
 const TTL=315360000, CHUNK_BYTES=8000; // 消息永久保留，除非 Parker 要求清理；kvdb单值上限16KB故分片
 async function getJSON(url){
@@ -328,7 +331,9 @@ $("voice").onclick=()=>{
 };
 try{
  const saved=JSON.parse(localStorage.getItem("chatwang-session")||"null");
- if(saved&&ROOMS[saved.room]&&saved.nickname&&saved.invite){session=saved;selectedRoom=saved.room;deriveKey(saved.invite,saved.room).then(k=>{roomKey=k;showChat();});}
+ if(saved&&ROOMS[saved.room]&&saved.nickname&&saved.invite){session=saved;selectedRoom=saved.room;
+  if(saved.room==="friends"){loginAccount(saved.invite).then(info=>{if(info){session.nickname=info.name;showChat();}else localStorage.removeItem("chatwang-session");});}
+  else deriveKey(saved.invite,"self").then(k=>{roomKey=k;showChat();});}
 }catch(e){}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
 </script>
