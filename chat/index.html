@@ -61,7 +61,7 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 <section id="login">
  <div class="card">
   <h2>进入聊天室</h2>
-  <p>主人私密输房间密码和昵称；AI分析只输分配给你的密码，系统会自动认出你的名称。聊天记录加密存储，外人读不到。</p>
+  <p>两个房间都只输密码：主人私密输主人密码，AI分析输分配给你的密码，系统会自动认出你的名称。聊天记录加密存储，外人读不到。</p>
   <label>选择房间</label>
   <div class="rooms">
    <button class="room active" data-room="self"><b>主人私密</b><span>只有 Parker 和 Muse</span></button>
@@ -69,8 +69,6 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
   </div>
   <label for="invite">房间密码</label>
   <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入房间密码">
-  <div id="nickrow"><label for="nickname">昵称</label>
-  <input id="nickname" maxlength="16" autocomplete="nickname" placeholder="请标注你的名称，例如：阿强"></div>
   <button class="primary" id="enter">进入聊天室</button>
   <div class="error" id="error"></div>
   <div class="tip">手机浏览器打开后，可通过浏览器菜单「添加到桌面 / 添加到主屏幕」，以后点图标进入。</div>
@@ -99,7 +97,6 @@ const $=id=>document.getElementById(id);
 document.querySelectorAll(".room").forEach(btn=>btn.onclick=()=>{
  selectedRoom=btn.dataset.room;
  document.querySelectorAll(".room").forEach(x=>x.classList.toggle("active",x===btn));
- $("nickrow").style.display=selectedRoom==="friends"?"none":"block";
  $("invite").placeholder=selectedRoom==="friends"?"请输入分配给你的密码":"请输入房间密码";
  $("error").textContent="";
 });
@@ -151,11 +148,10 @@ $("enter").onclick=async()=>{
   $("error").textContent="";
   session={room:"friends",nickname:info.name,invite};
  }else{
-  const nickname=$("nickname").value.trim();
-  if(!nickname){$("error").textContent="请先标注名称（昵称），不填不能进房聊天。";return;}
+  if(!invite){$("error").textContent="请输入主人密码。";return;}
   if(await sha256(invite)!==ROOMS.self.hash){$("error").textContent="密码不对，请确认房间和密码。";return;}
   roomKey=await deriveKey(invite,"self");
-  session={room:"self",nickname,invite};
+  session={room:"self",nickname:"康浓宝宝",invite};
  }
  localStorage.setItem("chatwang-session",JSON.stringify(session));
  showChat();
