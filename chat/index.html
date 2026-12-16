@@ -146,7 +146,7 @@ async function ensureMember(nickname){
   if(members.includes(nickname))return true;
   if(members.length>=MAX_FRIENDS)return false;
   const next=[...members,nickname];
-  const res=await fetch(membersEndpoint(),{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
+  const res=await fetch(membersEndpoint()+"?ttl=315360000",{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
   if(!res.ok)throw new Error("登记失败 "+res.status);
   const verify=await fetchMembers();
   if(verify.includes(nickname))return true;
@@ -162,17 +162,43 @@ async function showMembers(){
   bar.textContent="AI分析成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（Parker 和 Muse 不占名额）";
  }catch(e){bar.style.display="block";bar.textContent="AI分析成员读取失败，稍后自动重试";}
 }
-async function fetchMessages(){
- const res=await fetch(endpoint()+"?t="+Date.now(),{cache:"no-store"});
- if(res.status===404)return [];
+const TTL=315360000, CHUNK_BYTES=12000; // 消息永久保留，除非 Parker 要求清理；kvdb单值上限16KB故分片
+async function getJSON(url){
+ const res=await fetch(url+"?t="+Date.now(),{cache:"no-store"});
+ if(res.status===404)return null;
  if(!res.ok)throw new Error("读取失败 "+res.status);
- const text=await res.text(); if(!text.trim())return [];
- const data=JSON.parse(text); return Array.isArray(data)?data:[];
+ const text=await res.text(); return text.trim()?JSON.parse(text):null;
+}
+async function putJSON(url,data){
+ const res=await fetch(url+"?ttl="+TTL,{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+ if(!res.ok)throw new Error("发送失败 "+res.status);
+}
+async function fetchMessages(){
+ const meta=await getJSON(endpoint()+"-meta");
+ if(!meta||!meta.chunks){const d=await getJSON(endpoint());return Array.isArray(d)?d:[];}
+ const parts=await Promise.all([...Array(meta.chunks).keys()].map(i=>getJSON(endpoint()+"-c"+i)));
+ return parts.flatMap(d=>Array.isArray(d)?d:[]);
+}
+async function appendRemote(msg){
+ const meta=await getJSON(endpoint()+"-meta");
+ if(!meta||!meta.chunks){ // 旧版单key迁移为分片
+  const all=merge(await fetchMessages(),[msg]);let chunks=[[]],size=2;
+  for(const m of all){const n=new Blob([JSON.stringify(m)]).size+1;
+   if(chunks[chunks.length-1].length&&size+n>CHUNK_BYTES){chunks.push([]);size=2;}
+   chunks[chunks.length-1].push(m);size+=n;}
+  for(let i=0;i<chunks.length;i++)await putJSON(endpoint()+"-c"+i,chunks[i]);
+  await putJSON(endpoint()+"-meta",{chunks:chunks.length});return;
+ }
+ const last=meta.chunks-1, chunk=await getJSON(endpoint()+"-c"+last)||[];
+ if(chunk.some(m=>m.id===msg.id))return;
+ const merged=merge(chunk,[msg]);
+ if(new Blob([JSON.stringify(merged)]).size<=CHUNK_BYTES)await putJSON(endpoint()+"-c"+last,merged);
+ else{await putJSON(endpoint()+"-c"+(last+1),[msg]);await putJSON(endpoint()+"-meta",{chunks:last+2});}
 }
 function merge(a,b){
  const map=new Map();
  [...a,...b].forEach(m=>{if(m&&m.id&&m.name&&m.text)map.set(m.id,m);});
- return [...map.values()].sort((x,y)=>x.ts-y.ts).slice(-200);
+ return [...map.values()].sort((x,y)=>x.ts-y.ts);
 }
 async function refresh(first){
  if(!session)return;
@@ -216,10 +242,7 @@ async function send(){
  const msg={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)),name:session.nickname,text,ts:Date.now()};
  try{
   for(let attempt=0;attempt<3;attempt++){
-   const remote=await fetchMessages();
-   const merged=merge(remote,[msg]);
-   const res=await fetch(endpoint(),{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(merged)});
-   if(!res.ok)throw new Error("发送失败 "+res.status);
+   await appendRemote(msg);
    const verify=await fetchMessages();
    if(verify.some(m=>m.id===msg.id)){messages=merge(messages,verify);break;}
    if(attempt===2)throw new Error("发送未确认，请重试");
