@@ -46,6 +46,9 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 #text{flex:1;resize:none;max-height:110px;border:1px solid #ccd6cf;border-radius:10px;padding:11px;font:inherit;font-size:16px}
 #send{border:0;border-radius:10px;background:#16a34a;color:#fff;padding:0 18px;font-size:16px;font-weight:700}
 #send:disabled{opacity:.55}
+#voice{border:1px solid #ccd6cf;border-radius:10px;background:#fff;color:#17211c;padding:0 13px;font-size:15px;font-weight:650;white-space:nowrap}
+#voice.recording{background:#dc2626;border-color:#dc2626;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
 #status{font-size:12px;color:#718078;text-align:center;padding:5px;background:#f7f8f7}
 </style>
 </head>
@@ -76,7 +79,7 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 <section id="chat">
  <main id="messages"></main>
  <div id="status">正在连接…</div>
- <footer><textarea id="text" rows="1" maxlength="2000" placeholder="输入消息"></textarea><button id="send">发送</button></footer>
+ <footer><button id="voice" type="button" aria-label="语音输入">🎤 语音</button><textarea id="text" rows="1" maxlength="2000" placeholder="输入消息，或点语音说话"></textarea><button id="send">发送</button></footer>
 </section>
 </div>
 <script>
@@ -183,6 +186,55 @@ async function send(){
 }
 $("send").onclick=send;
 $("text").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+
+// 语音转文字（Web Speech API）：识别结果填入输入框，不自动发送
+let recognition=null, recording=false;
+function setVoiceUI(on){
+ recording=on;
+ $("voice").classList.toggle("recording",on);
+ $("voice").textContent=on?"■ 停止":"🎤 语音";
+ if(on)$("status").textContent="正在听你说话…说完点「停止」";
+}
+$("voice").onclick=()=>{
+ if(recording&&recognition){recognition.stop();return;}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  $("status").textContent="这台手机浏览器不支持语音输入，请打字或换 Chrome 浏览器";
+  alert("这台手机浏览器不支持语音输入，请打字或换 Chrome 浏览器");
+  return;
+ }
+ recognition=new SR();
+ recognition.lang="zh-CN";
+ recognition.interimResults=true;
+ recognition.continuous=true;
+ const base=$("text").value?$("text").value.replace(/\s+$/,"")+" ":"";
+ let finalText="";
+ recognition.onresult=e=>{
+  let interim="";
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const t=e.results[i][0].transcript;
+   if(e.results[i].isFinal)finalText+=t;else interim+=t;
+  }
+  $("text").value=base+finalText+interim;
+ };
+ recognition.onerror=e=>{
+  setVoiceUI(false);
+  if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+   $("status").textContent="麦克风没有授权，请在浏览器设置里允许麦克风后再试";
+  }else if(e.error==="no-speech"){
+   $("status").textContent="没听到声音，请再点语音说一次";
+  }else{
+   $("status").textContent="语音识别失败，请打字或再试一次";
+  }
+ };
+ recognition.onend=()=>{
+  setVoiceUI(false);
+  if($("text").value.trim())$("status").textContent="语音已转成文字，确认没问题点「发送」";
+  $("text").focus();
+ };
+ try{recognition.start();setVoiceUI(true);}
+ catch(e){setVoiceUI(false);$("status").textContent="语音启动失败，请打字或换 Chrome 浏览器";}
+};
 try{
  const saved=JSON.parse(localStorage.getItem("chatwang-session")||"null");
  if(saved&&ROOMS[saved.room]&&saved.nickname){session=saved;selectedRoom=saved.room;showChat();}
