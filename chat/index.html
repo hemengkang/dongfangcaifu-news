@@ -64,8 +64,8 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
   <p>选房间，输入邀请码和昵称即可，不用注册账号。</p>
   <label>选择房间</label>
   <div class="rooms">
-   <button class="room active" data-room="self"><b>自己房</b><span>只有 Parker 和 Muse</span></button>
-   <button class="room" data-room="friends"><b>朋友房</b><span>Parker、朋友和 Muse</span></button>
+   <button class="room active" data-room="self"><b>主人私密</b><span>只有 Parker 和 Muse</span></button>
+   <button class="room" data-room="friends"><b>AI分析</b><span>Parker、朋友和 Muse</span></button>
   </div>
   <label for="invite">邀请码</label>
   <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入邀请码">
@@ -87,8 +87,8 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 <script>
 const BUCKET="5tbMrs6emeqwJcv7Cb3Wpz";
 const ROOMS={
- self:{label:"自己房",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"86618dead4b0d6bb47d327de127bf227236c1f7f0766d56d8dba97dadd090822"},
- friends:{label:"朋友房",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d"}
+ self:{label:"主人私密",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"86618dead4b0d6bb47d327de127bf227236c1f7f0766d56d8dba97dadd090822"},
+ friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d"}
 };
 const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
 const OWNER_NAMES=["parker","Muse"];
@@ -108,10 +108,10 @@ $("enter").onclick=async()=>{
  if(!nickname){$("error").textContent="请先输入昵称。";return;}
  if(await sha256(invite)!==ROOMS[selectedRoom].hash){$("error").textContent="邀请码不对，请确认房间和邀请码。";return;}
  if(selectedRoom==="friends"){
-  $("error").textContent="正在确认朋友房名额…";
+  $("error").textContent="正在确认AI分析名额…";
   try{
    const ok=await ensureMember(nickname);
-   if(!ok){$("error").textContent="朋友房已满5人，不能再加了";return;}
+   if(!ok){$("error").textContent="AI分析已满5人，不能再加了";return;}
   }catch(e){$("error").textContent="确认名额失败，请稍后再试。";return;}
   $("error").textContent="";
  }
@@ -159,8 +159,8 @@ async function showMembers(){
  try{
   const members=await fetchMembers();
   bar.style.display="block";
-  bar.textContent="朋友房成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（Parker 和 Muse 不占名额）";
- }catch(e){bar.style.display="block";bar.textContent="朋友房成员读取失败，稍后自动重试";}
+  bar.textContent="AI分析成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（Parker 和 Muse 不占名额）";
+ }catch(e){bar.style.display="block";bar.textContent="AI分析成员读取失败，稍后自动重试";}
 }
 async function fetchMessages(){
  const res=await fetch(endpoint()+"?t="+Date.now(),{cache:"no-store"});
