@@ -55,31 +55,25 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 </head>
 <body>
 <div class="app">
-<header><div class="logo">股</div><div><h1>智能股票聊天网</h1><p id="subtitle">康浓宝宝 · 朋友 · AI</p></div><button id="leave">换房间</button></header>
-<div class="notice">AI 会定时进来确认，有新消息就回复，不是实时聊天。</div>
+<header><div class="logo">股</div><div><h1>智能股票聊天网</h1></div><button id="leave">换房间</button></header>
 
 <section id="login">
  <div class="card">
-  <h2>进入聊天室</h2>
-  <p>两个房间都只输密码：主人私密输主人密码，AI分析输分配给你的密码，系统会自动认出你的名称。聊天记录加密存储，外人读不到。</p>
-  <label>选择房间</label>
   <div class="rooms">
-   <button class="room active" data-room="self"><b>主人私密</b><span>只有康浓宝宝和 AI</span></button>
-   <button class="room" data-room="friends"><b>AI分析</b><span>康浓宝宝、朋友和 AI</span></button>
+   <button class="room active" data-room="self"><b>主人私密</b></button>
+   <button class="room" data-room="friends"><b>AI分析</b></button>
   </div>
-  <label for="invite">房间密码</label>
-  <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="请输入房间密码">
-  <button class="primary" id="enter">进入聊天室</button>
+  <input id="invite" inputmode="numeric" autocomplete="one-time-code" placeholder="密码">
+  <button class="primary" id="enter">进入</button>
   <div class="error" id="error"></div>
-  <div class="tip">手机浏览器打开后，可通过浏览器菜单「添加到桌面 / 添加到主屏幕」，以后点图标进入。</div>
  </div>
 </section>
 
 <section id="chat">
  <div id="members"></div>
  <main id="messages"></main>
- <div id="status">正在连接…</div>
- <footer><button id="voice" type="button" aria-label="语音输入">🎤 语音</button><textarea id="text" rows="1" maxlength="2000" placeholder="输入消息，或点语音说话"></textarea><button id="send">发送</button></footer>
+ <div id="status"></div>
+ <footer><button id="voice" type="button" aria-label="语音输入">🎤 语音</button><textarea id="text" rows="1" maxlength="2000" placeholder="输入消息"></textarea><button id="send">发送</button></footer>
 </section>
 </div>
 <script>
@@ -88,16 +82,15 @@ const ROOMS={
  self:{label:"主人私密",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"b7dd8a6c215e9a748e720efe99e92129121fe6b497bb673b264424e1f44ab0f9",salt:"uSbj5dqiqg6y23a96317Pw=="},
  friends:{label:"AI分析",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857"}
 };
-// AI分析分配制账号：每条 {owner,salt,hash,iv,data}，data是用该账号密码加密包裹的房间密钥+名称，页面无明文密码/名称
 const ACCOUNTS=/*ACCOUNTS-BEGIN*/[{"owner": true, "salt": "CtDKSkLOt/WPFy0t66wZAg==", "hash": "5d172e2ffb7c6647cfa1d460657c25e84466fdb8863430450c583a6d32fbd803", "iv": "a/d1QmtpWJgD7TKk", "data": "c9Z94OLMMmHgI/7IqwchnSl8C2QTvdzZJ5tsRavc+8+nUJIrlBiXBVQyJBEEIdT3LaVqX2H7d++v2BBWyTdVGDBbzKdq9NelBsU5otPUD0Zo3R0L6WTdKlqUc08Mpg=="}]/*ACCOUNTS-END*/;
 const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
-const OWNER_NAMES=["parker","ai","主人","康浓宝宝"]; // 房主昵称「主人」不登记、不占5个朋友名额
+const OWNER_NAMES=["ai","主人","康浓宝宝"];
 let selectedRoom="self", session=null, messages=[], timer=null, sending=false;
 const $=id=>document.getElementById(id);
 document.querySelectorAll(".room").forEach(btn=>btn.onclick=()=>{
  selectedRoom=btn.dataset.room;
  document.querySelectorAll(".room").forEach(x=>x.classList.toggle("active",x===btn));
- $("invite").placeholder=selectedRoom==="friends"?"请输入分配给你的密码":"请输入房间密码";
+ $("invite").placeholder="密码";
  $("error").textContent="";
 });
 async function sha256(text){
@@ -141,15 +134,15 @@ async function decJSON(blob){
 $("enter").onclick=async()=>{
  const invite=$("invite").value.trim();
  if(selectedRoom==="friends"){
-  if(!invite){$("error").textContent="请输入分配给你的密码。";return;}
-  $("error").textContent="正在确认账号…";
+  if(!invite){$("error").textContent="请输入密码";return;}
+  $("error").textContent="";
   const info=await loginAccount(invite);
-  if(!info){$("error").textContent="密码不对，没有这个账号，请确认后再输。";return;}
+  if(!info){$("error").textContent="密码不对";return;}
   $("error").textContent="";
   session={room:"friends",nickname:info.name,invite};
  }else{
-  if(!invite){$("error").textContent="请输入主人密码。";return;}
-  if(await sha256(invite)!==ROOMS.self.hash){$("error").textContent="密码不对，请确认房间和密码。";return;}
+  if(!invite){$("error").textContent="请输入密码";return;}
+  if(await sha256(invite)!==ROOMS.self.hash){$("error").textContent="密码不对";return;}
   roomKey=await deriveKey(invite,"self");
   session={room:"self",nickname:"康浓宝宝",invite};
  }
@@ -159,11 +152,9 @@ $("enter").onclick=async()=>{
 $("leave").onclick=()=>{
  localStorage.removeItem("chatwang-session");session=null;messages=[];
  clearInterval(timer);$("chat").style.display="none";$("login").style.display="block";$("leave").style.display="none";
- $("subtitle").textContent="康浓宝宝 · 朋友 · AI";
 };
 function showChat(){
  $("login").style.display="none";$("chat").style.display="flex";$("leave").style.display="block";
- $("subtitle").textContent=ROOMS[session.room].label+" · "+session.nickname;
  showMembers();refresh(true);clearInterval(timer);timer=setInterval(()=>{refresh(false);showMembers();},20000);
 }
 function endpoint(){return "https://kvdb.io/"+BUCKET+"/"+ROOMS[session.room].key;}
@@ -172,7 +163,7 @@ function isOwner(name){return OWNER_NAMES.includes(name.trim().toLowerCase());}
 async function fetchMembers(){
  const res=await fetch(membersEndpoint()+"?t="+Date.now(),{cache:"no-store"});
  if(res.status===404)return [];
- if(!res.ok)throw new Error("成员读取失败 "+res.status);
+ if(!res.ok)throw new Error("");
  const text=await res.text(); if(!text.trim())return [];
  const data=await decJSON(JSON.parse(text)); return Array.isArray(data)?data.filter(x=>typeof x==="string"&&!isOwner(x)):[];
 }
@@ -182,19 +173,19 @@ async function showMembers(){
  try{
   const members=await fetchMembers();
   bar.style.display="block";
-  bar.textContent="AI分析朋友账号 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂未分配朋友账号）")+"（康浓宝宝 和 AI 不占名额）";
- }catch(e){bar.style.display="block";bar.textContent="AI分析账号名单读取失败，稍后自动重试";}
+  bar.textContent="AI分析 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"");
+ }catch(e){bar.style.display="block";bar.textContent="";}
 }
-const TTL=315360000, CHUNK_BYTES=8000; // 消息永久保留，除非 Parker 要求清理；kvdb单值上限16KB故分片
+const TTL=315360000, CHUNK_BYTES=8000;
 async function getJSON(url){
  const res=await fetch(url+"?t="+Date.now(),{cache:"no-store"});
  if(res.status===404)return null;
- if(!res.ok)throw new Error("读取失败 "+res.status);
+ if(!res.ok)throw new Error("连接失败");
  const text=await res.text(); return text.trim()?JSON.parse(text):null;
 }
 async function putJSON(url,data){
  const res=await fetch(url+"?ttl="+TTL,{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
- if(!res.ok)throw new Error("发送失败 "+res.status);
+ if(!res.ok)throw new Error("发送失败");
 }
 async function fetchMessages(){
  const meta=await getJSON(endpoint()+"-meta");
@@ -229,8 +220,8 @@ async function refresh(first){
   const remote=await fetchMessages();
   const before=messages.length; messages=merge(messages,remote);
   render(first||messages.length!==before);
-  $("status").textContent="已连接 · 每20秒自动刷新 · "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
- }catch(e){$("status").textContent="连接中转失败，稍后自动重试";}
+  $("status").textContent="";
+ }catch(e){$("status").textContent="连接失败";}
 }
 function fmtTime(ts){
  const d=new Date(ts),now=new Date();
@@ -244,7 +235,7 @@ function render(force){
  box.textContent="";
  if(!messages.length){
   const empty=document.createElement("div");empty.className="empty";
-  empty.textContent="这里还没有消息。发第一条吧，AI 定时进来看到后会回复。";box.appendChild(empty);return;
+  empty.textContent="";box.appendChild(empty);return;
  }
  messages.forEach(m=>{
   const isAI=m.name==="AI"||m.name==="Cl"+"aude", isMe=!isAI&&m.name===session.nickname, showName=isAI?"AI":m.name;
@@ -260,36 +251,34 @@ function render(force){
 async function send(){
  if(sending||!session)return;
  const text=$("text").value.trim();if(!text)return;
- sending=true;$("send").disabled=true;$("status").textContent="正在发送…";
+ sending=true;$("send").disabled=true;$("status").textContent="";
  const msg={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(16).slice(2)),name:session.nickname,text,ts:Date.now()};
  try{
   for(let attempt=0;attempt<3;attempt++){
    await appendRemote(msg);
    const verify=await fetchMessages();
    if(verify.some(m=>m.id===msg.id)){messages=merge(messages,verify);break;}
-   if(attempt===2)throw new Error("发送未确认，请重试");
+   if(attempt===2)throw new Error("发送失败，请重试");
   }
-  $("text").value="";render(true);$("status").textContent="已发送 · AI 定时进来确认";
+  $("text").value="";render(true);$("status").textContent="";
  }catch(e){$("status").textContent=e.message||"发送失败，请重试";}
  sending=false;$("send").disabled=false;$("text").focus();
 }
 $("send").onclick=send;
 $("text").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
 
-// 语音转文字（Web Speech API）：识别结果填入输入框，不自动发送
 let recognition=null, recording=false;
 function setVoiceUI(on){
  recording=on;
  $("voice").classList.toggle("recording",on);
  $("voice").textContent=on?"■ 停止":"🎤 语音";
- if(on)$("status").textContent="正在听你说话…说完点「停止」";
+ if(on)$("status").textContent="正在听…";
 }
 $("voice").onclick=()=>{
  if(recording&&recognition){recognition.stop();return;}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){
-  $("status").textContent="这台手机浏览器不支持语音输入，请打字或换 Chrome 浏览器";
-  alert("这台手机浏览器不支持语音输入，请打字或换 Chrome 浏览器");
+  $("status").textContent="不支持语音输入";
   return;
  }
  recognition=new SR();
@@ -309,20 +298,20 @@ $("voice").onclick=()=>{
  recognition.onerror=e=>{
   setVoiceUI(false);
   if(e.error==="not-allowed"||e.error==="service-not-allowed"){
-   $("status").textContent="麦克风没有授权，请在浏览器设置里允许麦克风后再试";
+   $("status").textContent="麦克风未授权";
   }else if(e.error==="no-speech"){
-   $("status").textContent="没听到声音，请再点语音说一次";
+   $("status").textContent="没听到声音";
   }else{
-   $("status").textContent="语音识别失败，请打字或再试一次";
+   $("status").textContent="语音识别失败";
   }
  };
  recognition.onend=()=>{
   setVoiceUI(false);
-  if($("text").value.trim())$("status").textContent="语音已转成文字，确认没问题点「发送」";
+  if($("text").value.trim())$("status").textContent="";
   $("text").focus();
  };
  try{recognition.start();setVoiceUI(true);}
- catch(e){setVoiceUI(false);$("status").textContent="语音启动失败，请打字或换 Chrome 浏览器";}
+ catch(e){setVoiceUI(false);$("status").textContent="语音启动失败";}
 };
 try{
  const saved=JSON.parse(localStorage.getItem("chatwang-session")||"null");
