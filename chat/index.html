@@ -49,6 +49,7 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 #voice{border:1px solid #ccd6cf;border-radius:10px;background:#fff;color:#17211c;padding:0 13px;font-size:15px;font-weight:650;white-space:nowrap}
 #voice.recording{background:#dc2626;border-color:#dc2626;color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.65}}
+#members{display:none;background:#e8f3ec;color:#14532d;font-size:13px;padding:8px 14px;line-height:1.5}
 #status{font-size:12px;color:#718078;text-align:center;padding:5px;background:#f7f8f7}
 </style>
 </head>
@@ -77,6 +78,7 @@ footer{display:flex;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bo
 </section>
 
 <section id="chat">
+ <div id="members"></div>
  <main id="messages"></main>
  <div id="status">正在连接…</div>
  <footer><button id="voice" type="button" aria-label="语音输入">🎤 语音</button><textarea id="text" rows="1" maxlength="2000" placeholder="输入消息，或点语音说话"></textarea><button id="send">发送</button></footer>
@@ -88,6 +90,8 @@ const ROOMS={
  self:{label:"自己房",key:"cw-self-0ff8735b55a3699191bd25d8388423c9",hash:"86618dead4b0d6bb47d327de127bf227236c1f7f0766d56d8dba97dadd090822"},
  friends:{label:"朋友房",key:"cw-friends-27a1de8de36e4c5f22d6ddf25e07d857",hash:"9800a8677d99e5f6968d7357e44006388b09d3b6a8676d0f930fbaa63d02330d"}
 };
+const MEMBERS_KEY="cw-members-56d1a9ad4c0a847ad68cd5e0877448e1", MAX_FRIENDS=5;
+const OWNER_NAMES=["parker","Muse"];
 let selectedRoom="self", session=null, messages=[], timer=null, sending=false;
 const $=id=>document.getElementById(id);
 document.querySelectorAll(".room").forEach(btn=>btn.onclick=()=>{
@@ -103,6 +107,14 @@ $("enter").onclick=async()=>{
  const invite=$("invite").value.trim(), nickname=$("nickname").value.trim();
  if(!nickname){$("error").textContent="请先输入昵称。";return;}
  if(await sha256(invite)!==ROOMS[selectedRoom].hash){$("error").textContent="邀请码不对，请确认房间和邀请码。";return;}
+ if(selectedRoom==="friends"){
+  $("error").textContent="正在确认朋友房名额…";
+  try{
+   const ok=await ensureMember(nickname);
+   if(!ok){$("error").textContent="朋友房已满5人，不能再加了";return;}
+  }catch(e){$("error").textContent="确认名额失败，请稍后再试。";return;}
+  $("error").textContent="";
+ }
  session={room:selectedRoom,nickname};
  localStorage.setItem("chatwang-session",JSON.stringify(session));
  showChat();
@@ -115,9 +127,41 @@ $("leave").onclick=()=>{
 function showChat(){
  $("login").style.display="none";$("chat").style.display="flex";$("leave").style.display="block";
  $("subtitle").textContent=ROOMS[session.room].label+" · "+session.nickname;
- refresh(true);clearInterval(timer);timer=setInterval(()=>refresh(false),20000);
+ showMembers();refresh(true);clearInterval(timer);timer=setInterval(()=>{refresh(false);showMembers();},20000);
 }
 function endpoint(){return "https://kvdb.io/"+BUCKET+"/"+ROOMS[session.room].key;}
+function membersEndpoint(){return "https://kvdb.io/"+BUCKET+"/"+MEMBERS_KEY;}
+function isOwner(name){return OWNER_NAMES.includes(name.trim().toLowerCase());}
+async function fetchMembers(){
+ const res=await fetch(membersEndpoint()+"?t="+Date.now(),{cache:"no-store"});
+ if(res.status===404)return [];
+ if(!res.ok)throw new Error("成员读取失败 "+res.status);
+ const text=await res.text(); if(!text.trim())return [];
+ const data=JSON.parse(text); return Array.isArray(data)?data.filter(x=>typeof x==="string"):[];
+}
+async function ensureMember(nickname){
+ if(isOwner(nickname))return true;
+ for(let attempt=0;attempt<3;attempt++){
+  const members=await fetchMembers();
+  if(members.includes(nickname))return true;
+  if(members.length>=MAX_FRIENDS)return false;
+  const next=[...members,nickname];
+  const res=await fetch(membersEndpoint(),{method:"PUT",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(next)});
+  if(!res.ok)throw new Error("登记失败 "+res.status);
+  const verify=await fetchMembers();
+  if(verify.includes(nickname))return true;
+ }
+ return false;
+}
+async function showMembers(){
+ const bar=$("members");
+ if(!session||session.room!=="friends"){bar.style.display="none";return;}
+ try{
+  const members=await fetchMembers();
+  bar.style.display="block";
+  bar.textContent="朋友房成员 "+members.length+"/"+MAX_FRIENDS+(members.length?"："+members.join("、"):"（暂无朋友加入）")+"（Parker 和 Muse 不占名额）";
+ }catch(e){bar.style.display="block";bar.textContent="朋友房成员读取失败，稍后自动重试";}
+}
 async function fetchMessages(){
  const res=await fetch(endpoint()+"?t="+Date.now(),{cache:"no-store"});
  if(res.status===404)return [];
