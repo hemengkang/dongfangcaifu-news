@@ -2286,9 +2286,23 @@
       <p class="plain-link" style="display:flex;margin:0;padding:1px 0;line-height:1.35"><span style="flex:0 0 2em">b，</span><span>当日没有</span></p>
       <p class="plain-link" style="display:flex;margin:0;padding:1px 0;line-height:1.35"><span style="flex:0 0 2em">c，</span><span>当日没有</span></p>
       <!--abc结束-->
+      <div style="margin-top:22px"><a class="plain-link" href="#jishu-duiliang">二，堆量选股</a></div>
     </main>
   </div>
   <!-- /view-jishu -->
+
+<!--duiliang开始-->
+  <div id="view-jishu-duiliang" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#jishu">‹ 返回</a>
+      <h1>堆量选股</h1>
+      <div class="gzh-sec">一，当日堆量股票</div>
+      <table class="event-table"><thead><tr><th style="width:17%">发生日期</th><th style="width:16%">股票代码</th><th style="width:17%">股票名称</th><th style="width:12%">现价</th><th style="width:15%">所属板块</th><th>AI分析</th></tr></thead><tbody><tr><td>12-18</td><td>600793</td><td>宜宾纸业</td><td>15.38</td><td>造纸</td><td>连续堆量2.87倍、股价温和上涨，资金悄悄吸筹迹象，观察后续放量突破。</td></tr><tr><td>12-18</td><td>603098</td><td>森特股份</td><td>12.68</td><td>建筑装饰</td><td>连续堆量2.48倍、股价温和上涨，资金悄悄吸筹迹象，观察后续放量突破。</td></tr><tr><td>12-18</td><td>000573</td><td>粤宏远Ａ</td><td>5.07</td><td>房地产开发</td><td>量能堆积2.32倍且股价涨停附近，短线资金强攻，强势但追高风险大，等回踩确认。</td></tr></tbody></table>
+      <div class="gzh-sec">二，15日内堆量股票</div>
+      <table class="event-table"><thead><tr><th style="width:17%">发生日期</th><th style="width:16%">股票代码</th><th style="width:17%">股票名称</th><th style="width:12%">现价</th><th style="width:15%">所属板块</th><th>AI分析</th></tr></thead><tbody><tr><td>12-18</td><td>600793</td><td>宜宾纸业</td><td>15.38</td><td>造纸</td><td>连续堆量2.87倍、股价温和上涨，资金悄悄吸筹迹象，观察后续放量突破。</td></tr><tr><td>12-18</td><td>603098</td><td>森特股份</td><td>12.68</td><td>建筑装饰</td><td>连续堆量2.48倍、股价温和上涨，资金悄悄吸筹迹象，观察后续放量突破。</td></tr><tr><td>12-18</td><td>000573</td><td>粤宏远Ａ</td><td>5.07</td><td>房地产开发</td><td>量能堆积2.32倍且股价涨停附近，短线资金强攻，强势但追高风险大，等回踩确认。</td></tr></tbody></table>
+    </main>
+  </div>
+  <!--duiliang结束-->
 
   <!-- 对子底选股页（原技术选股页内容） -->
   <div id="view-jishu-duizidi" hidden>
@@ -2522,7 +2536,8 @@
     var isGzhShoulouchu = window.location.hash === '#gongzhonghao-shoulouchu';
     var isJishu = window.location.hash === '#jishu';
     var isJishuDuizidi = window.location.hash === '#jishu-duizidi';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi;
+    var isJishuDuiliang = window.location.hash === '#jishu-duiliang';
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -2547,7 +2562,8 @@
     document.getElementById('view-gongzhonghao-shoulouchu').hidden = !isGzhShoulouchu;
     document.getElementById('view-jishu').hidden = !isJishu;
     document.getElementById('view-jishu-duizidi').hidden = !isJishuDuizidi;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi) { window.scrollTo(0, 0); }
+    document.getElementById('view-jishu-duiliang').hidden = !isJishuDuiliang;
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
