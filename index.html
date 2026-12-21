@@ -4889,5 +4889,49 @@
   window.addEventListener('hashchange', render);
   render();
 </script>
+<script>
+/* 涨停板第一表 Excel 式筛选：连板数量、板块龙头列下拉筛选（全部/各值），纯前端过滤行 */
+(function(){
+  var view=document.getElementById('view-zhangting'); if(!view) return;
+  var table=view.querySelector('table'); if(!table||!table.rows.length) return;
+  var heads=table.rows[0].cells, cols=[];
+  for(var i=0;i<heads.length;i++){
+    var t=heads[i].textContent.trim();
+    if(t==='连板数量'||t==='板块龙头') cols.push(i);
+  }
+  if(!cols.length) return;
+  var count=document.createElement('p');
+  count.className='sub'; count.id='zt-filter-count';
+  table.parentNode.insertBefore(count, table);
+  var selects={};
+  function apply(){
+    var shown=0;
+    for(var r=1;r<table.rows.length;r++){
+      var ok=true;
+      for(var c=0;c<cols.length;c++){
+        var v=selects[cols[c]].value;
+        if(v && table.rows[r].cells[cols[c]].textContent.trim()!==v){ ok=false; break; }
+      }
+      table.rows[r].style.display=ok?'':'none';
+      if(ok) shown++;
+    }
+    count.textContent='筛选显示 '+shown+' 只（共 '+(table.rows.length-1)+' 只）';
+  }
+  cols.forEach(function(idx){
+    var seen=[], sel=document.createElement('select');
+    sel.className='zt-filter';
+    sel.style.cssText='display:block;width:100%;margin-top:4px;padding:4px 2px;font-size:14px;';
+    var all=document.createElement('option'); all.value=''; all.textContent='全部'; sel.appendChild(all);
+    for(var r=1;r<table.rows.length;r++){
+      var v=table.rows[r].cells[idx].textContent.trim();
+      if(seen.indexOf(v)<0){ seen.push(v); var o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); }
+    }
+    sel.addEventListener('change', apply);
+    heads[idx].appendChild(sel);
+    selects[idx]=sel;
+  });
+  apply();
+})();
+</script>
 </body>
 </html>
