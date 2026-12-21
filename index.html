@@ -4213,6 +4213,7 @@
       <p class="plain-link" style="display:flex;margin:0;padding:1px 0;line-height:1.35"><span style="flex:0 0 9em;white-space:nowrap">b（爆量即回）：</span><span><span style="white-space:nowrap">卓翼科技 002369、百利电气 600468</span></span></p>
       <p class="plain-link" style="display:flex;margin:0;padding:1px 0;line-height:1.35"><span style="flex:0 0 9em;white-space:nowrap">c（爆量回调）：</span><span>今日没符合的股票</span></p>
       <!--abc2结束-->
+      <div style="margin-top:22px"><a class="plain-link" href="#jishu-shejian">三，射箭之星</a></div>
     </main>
   </div>
   <!-- /view-jishu -->
@@ -4229,6 +4230,24 @@
     </main>
   </div>
   <!--duiliang结束-->
+
+  <div id="view-jishu-shejian" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#jishu">‹ 返回</a>
+      <h1>射箭之星</h1>
+<!--shejian开始-->
+      <div class="gzh-sec">一，EXPMA60日上</div>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="event-table"><thead><tr><th>代码</th><th>名称</th><th>现价</th><th>板块</th><th>情况</th></tr></thead><tbody><tr><td>002692</td><td>远程股份</td><td>3.90</td><td>电线电缆</td><td>下影线比上影线短</td></tr></tbody></table></div>
+      <div class="gzh-sec">二，EXPMA60日下</div>
+      <p class="gzh-empty">今日没符合的股票</p>
+      <div class="gzh-sec">三，涨停后超跌</div>
+      <p class="gzh-empty">今日没符合的股票</p>
+      <div class="gzh-sec">四，超跌30%以上</div>
+      <p class="gzh-empty">今日没符合的股票</p>
+      <!--shejian结束-->
+    </main>
+  </div>
+  <!-- /view-jishu-shejian -->
 
   <!-- 对子底选股页（原技术选股页内容） -->
   <div id="view-jishu-duizidi" hidden>
@@ -4457,7 +4476,8 @@
     var isJishu = window.location.hash === '#jishu';
     var isJishuDuizidi = window.location.hash === '#jishu-duizidi';
     var isJishuDuiliang = window.location.hash === '#jishu-duiliang';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang;
+    var isJishuShejian = window.location.hash === '#jishu-shejian';
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -4483,7 +4503,8 @@
     document.getElementById('view-jishu').hidden = !isJishu;
     document.getElementById('view-jishu-duizidi').hidden = !isJishuDuizidi;
     document.getElementById('view-jishu-duiliang').hidden = !isJishuDuiliang;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang) { window.scrollTo(0, 0); }
+    document.getElementById('view-jishu-shejian').hidden = !isJishuShejian;
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
