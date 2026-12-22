@@ -4984,7 +4984,6 @@
         <li><a href="#gongzhonghao-huaerjiejianwen">华尔街见闻<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-caijingzaocan">财经早餐<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-niutanqin">牛弹琴<time>历史文章 ›</time></a></li>
-        <li><a href="#gongzhonghao-fantong">饭统戴老板<time>历史文章 ›</time></a></li>
         <li><a href="#gongzhonghao-shoulouchu">兽楼处<time>历史文章 ›</time></a></li>
       </ul>
       <div class="gzh-sec">二、最新文章</div>
@@ -5188,15 +5187,6 @@
     </main>
   </div>
 
-  <!-- 饭统戴老板 历史文章 -->
-  <div id="view-gongzhonghao-fantong" hidden>
-    <main class="yaowen">
-      <a class="back-link" href="#gongzhonghao">‹ 返回</a>
-      <h1>饭统戴老板</h1>
-      <p class="sub">历史文章 · 点标题打开原文</p>
-      <p class="gzh-empty">暂无收录文章</p>
-    </main>
-  </div>
 
   <!-- 兽楼处 历史文章 -->
   <div id="view-gongzhonghao-shoulouchu" hidden>
@@ -5490,13 +5480,12 @@
     var isGzhHuaerjiejianwen = window.location.hash === '#gongzhonghao-huaerjiejianwen';
     var isGzhCaijingzaocan = window.location.hash === '#gongzhonghao-caijingzaocan';
     var isGzhNiutanqin = window.location.hash === '#gongzhonghao-niutanqin';
-    var isGzhFantong = window.location.hash === '#gongzhonghao-fantong';
     var isGzhShoulouchu = window.location.hash === '#gongzhonghao-shoulouchu';
     var isJishu = window.location.hash === '#jishu';
     var isJishuDuizidi = window.location.hash === '#jishu-duizidi';
     var isJishuDuiliang = window.location.hash === '#jishu-duiliang';
     var isJishuShejian = window.location.hash === '#jishu-shejian';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian;
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -5517,13 +5506,12 @@
     document.getElementById('view-gongzhonghao-huaerjiejianwen').hidden = !isGzhHuaerjiejianwen;
     document.getElementById('view-gongzhonghao-caijingzaocan').hidden = !isGzhCaijingzaocan;
     document.getElementById('view-gongzhonghao-niutanqin').hidden = !isGzhNiutanqin;
-    document.getElementById('view-gongzhonghao-fantong').hidden = !isGzhFantong;
     document.getElementById('view-gongzhonghao-shoulouchu').hidden = !isGzhShoulouchu;
     document.getElementById('view-jishu').hidden = !isJishu;
     document.getElementById('view-jishu-duizidi').hidden = !isJishuDuizidi;
     document.getElementById('view-jishu-duiliang').hidden = !isJishuDuiliang;
     document.getElementById('view-jishu-shejian').hidden = !isJishuShejian;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhFantong || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian) { window.scrollTo(0, 0); }
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhShoulouchu || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
