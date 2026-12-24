@@ -7125,6 +7125,7 @@
       <p class="plain-link" style="display:flex;margin:0;padding:1px 0;line-height:1.35"><span style="flex:0 0 9em;white-space:nowrap">a（4日回调）：</span><span>今日没符合的股票</span></p>
       <p class="plain-link" style="display:flex;margin:0;padding:1px 0;line-height:1.35"><span style="flex:0 0 9em;white-space:nowrap">b（超跌回调）：</span><span><span style="white-space:nowrap">博菲电气 001255、联创电子 002036、华东重机 002685、创意信息 300366、康力源 301287、汉鑫科技 920092</span></span></p>
       <!--shejian-ab结束-->
+      <div style="margin-top:22px"><a class="plain-link" href="#jishu-pengxian">四，碰线法</a></div>
     </main>
   </div>
   <!-- /view-jishu -->
@@ -7161,6 +7162,17 @@
     </main>
   </div>
   <!-- /view-jishu-shejian -->
+
+  <div id="view-jishu-pengxian" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#jishu">‹ 返回</a>
+      <h1>碰线法</h1>
+<!--pengxian开始-->
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="event-table"><thead><tr><th>代码</th><th>名称</th><th>现价</th><th>板块</th><th>情况</th><th>EXPMA30</th><th>距EXPMA30</th></tr></thead><tbody><tr><td>000573</td><td>粤宏远Ａ</td><td>7.36</td><td>深市主板</td><td>创新高</td><td>4.59</td><td>+60.3%</td></tr><tr><td>000721</td><td>西安饮食</td><td>9.53</td><td>深市主板</td><td>回落未破EXPMA30</td><td>7.96</td><td>+19.8%</td></tr><tr><td>002045</td><td>国光电器</td><td>11.56</td><td>深市主板</td><td>回落未破EXPMA30</td><td>10.52</td><td>+9.9%</td></tr><tr><td>002086</td><td>东方海洋</td><td>7.61</td><td>深市主板</td><td>创新高</td><td>5.49</td><td>+38.6%</td></tr><tr><td>002268</td><td>电科网安</td><td>27.15</td><td>深市主板</td><td>回落未破EXPMA30</td><td>20.77</td><td>+30.7%</td></tr><tr><td>002467</td><td>二六三</td><td>7.16</td><td>深市主板</td><td>回落未破EXPMA30</td><td>5.69</td><td>+25.8%</td></tr><tr><td>600376</td><td>首开股份</td><td>3.22</td><td>沪市主板</td><td>回落未破EXPMA30</td><td>2.83</td><td>+13.6%</td></tr><tr><td>603232</td><td>格尔软件</td><td>22.38</td><td>沪市主板</td><td>回落未破EXPMA30</td><td>18.78</td><td>+19.2%</td></tr><tr><td>603370</td><td>华新精科</td><td>34.70</td><td>沪市主板</td><td>回落未破EXPMA30</td><td>29.34</td><td>+18.3%</td></tr><tr><td>603608</td><td>天创股份</td><td>24.88</td><td>沪市主板</td><td>回落未破EXPMA30</td><td>20.44</td><td>+21.7%</td></tr></tbody></table></div>
+      <!--pengxian结束-->
+    </main>
+  </div>
+  <!-- /view-jishu-pengxian -->
 
   <!-- 对子底选股页（原技术选股页内容） -->
   <div id="view-jishu-duizidi" hidden>
@@ -7421,8 +7433,9 @@
     var isJishuDuizidi = window.location.hash === '#jishu-duizidi';
     var isJishuDuiliang = window.location.hash === '#jishu-duiliang';
     var isJishuShejian = window.location.hash === '#jishu-shejian';
+    var isJishuPengxian = window.location.hash === '#jishu-pengxian';
     var isFupan = window.location.hash === '#fupan';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isFupan;
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -7450,8 +7463,9 @@
     document.getElementById('view-jishu-duizidi').hidden = !isJishuDuizidi;
     document.getElementById('view-jishu-duiliang').hidden = !isJishuDuiliang;
     document.getElementById('view-jishu-shejian').hidden = !isJishuShejian;
+    document.getElementById('view-jishu-pengxian').hidden = !isJishuPengxian;
     document.getElementById('view-fupan').hidden = !isFupan;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isFupan) { window.scrollTo(0, 0); }
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
