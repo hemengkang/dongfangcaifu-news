@@ -280,6 +280,7 @@
     <!--涨跌统计结束-->
     <main class="home-main">
       <a class="plain-link" href="#yaowen">东方财富网要闻</a><br>
+      <a class="plain-link" href="#guonei">国内财经新闻</a><br>
       <a class="plain-link" href="#quanqiu">全球新闻</a><br>
       <a class="plain-link" href="#gongzhonghao">公众号最新消息</a><br>
       <a class="plain-link" href="#gushi">全球股市</a><br>
@@ -7588,6 +7589,35 @@
     </main>
   </div>
 
+  <!-- 国内财经新闻页：新浪/搜狐/QQ等+重要传媒/新闻联播，不收东方财富来源，多源重复重点标注 -->
+  <div id="view-guonei" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>国内财经新闻</h1>
+      <p class="sub">2026年12月27日更新 · 来源：新浪财经、搜狐财经、QQ新闻财经、人民日报、新闻联播等（不收东方财富）· ★为多家重复报道，星越多越重点 · 点标题打开原文</p>
+      <div class="gzh-sec">一、重点：多家重复报道</div>
+      <ul class="title-list">
+        <li><a href="https://k.sina.com.cn/article_5953190046_162d6789e06703zwdx.html" target="_blank" rel="noopener noreferrer">★★★ 证监会主席吴清带队赴央行、国资委、金管总局交流，谋划更多增量政策完善稳市机制<time>新浪财经 12月26日 09:31 · QQ新闻、搜狐财经亦有报道</time></a></li>
+        <li><a href="https://www.sohu.com/a/1120026169_122014422" target="_blank" rel="noopener noreferrer">★★★ 央行四季度例会：综合运用政策利率、存款准备金率等工具，完善资本市场稳市机制，关注债市非理性交易<time>搜狐财经 12月26日 07:54 · QQ新闻、新浪财经亦有报道</time></a></li>
+        <li><a href="https://www.sohu.com/a/1120036983_121925623" target="_blank" rel="noopener noreferrer">★★ 2027年财政工作瞄准十个方面：扩大支出规模，加强财政金融协同<time>搜狐财经 12月26日 08:10 · 多家转载全国财政工作会议</time></a></li>
+        <li><a href="https://finance.sina.com.cn/roll/2026-12-27/doc-inkfpstm5391788.shtml" target="_blank" rel="noopener noreferrer">★★ 中证协建议：完善央行工具配套，支持平准基金稳市能力<time>新浪财经 12月27日 · 中金在线等亦有报道</time></a></li>
+      </ul>
+      <div class="gzh-sec">二、今天国内财经</div>
+      <ul class="title-list">
+        <li><a href="https://finance.sina.com.cn/jjxw/2026-12-27/doc-inkfqcii5816801.shtml" target="_blank" rel="noopener noreferrer">江苏徐圩核电项目2号机组启动主体施工，全球首个核能与石化耦合项目全面铺开<time>新浪财经 12月27日</time></a></li>
+        <li><a href="https://finance.sina.com.cn/roll/2026-12-27/doc-inkfpwzp0860915.shtml" target="_blank" rel="noopener noreferrer">海上一箭12星，中国成功发射吉利星座07组卫星，一期72颗满编在轨<time>新浪财经 12月27日 08:51发射</time></a></li>
+        <li><a href="https://www.sohu.com/a/1120354307_121740674" target="_blank" rel="noopener noreferrer">周末重磅密集上线，资金面提前动了：稳市机制、宽基ETF放量等梳理<time>搜狐财经 12月27日 07:14</time></a></li>
+        <li><a href="https://finance.sina.com.cn/headline/2026-12-27/doc-inkfpnmp5450567.shtml" target="_blank" rel="noopener noreferrer">今日国际国内财经新闻精华摘要｜2026年12月27日<time>新浪财经 12月27日</time></a></li>
+      </ul>
+      <div class="gzh-sec">三、重要传媒 · 新闻联播</div>
+      <ul class="title-list">
+        <li><a href="https://news.dayoo.com/china/202612/27/139997_55037334.htm" target="_blank" rel="noopener noreferrer">人民日报：破除卡点堵点，变潜力为势能（稳中求进，做好2027年经济工作）<time>人民日报 12月27日 10:00</time></a></li>
+        <li><a href="https://china.qianlong.com/2026/1227/8768086.shtml" target="_blank" rel="noopener noreferrer">中纪委印发通知，要求做好2027年元旦春节期间正风肃纪工作<time>人民日报 12月27日 07:23</time></a></li>
+        <li><a href="https://news.eycit.com/index.php?date=2026-12-26" target="_blank" rel="noopener noreferrer">新闻联播12月26日主要内容：前11个月高技术产业引资增26.5%、省际贸易向好、新药首发价格机制、棉花产量658.4万吨、京冀地铁22号线开通等<time>央视新闻联播 12月26日 19:00</time></a></li>
+      </ul>
+    </main>
+  </div>
+
   <!-- 全球新闻页：只有标题，近24小时，点标题打开原文看内容 -->
   <div id="view-quanqiu" hidden>
     <main class="yaowen">
@@ -8480,6 +8510,7 @@
     var isYaowenToday = window.location.hash === '#yaowen-today';
     var isYaowenMonth = window.location.hash === '#yaowen-month';
     var isQuanqiu = window.location.hash === '#quanqiu';
+    var isGuonei = window.location.hash === '#guonei';
     var isGushi = window.location.hash === '#gushi';
     var isQihuo = window.location.hash === '#qihuo';
     var isShijian = window.location.hash === '#shijian';
@@ -8505,11 +8536,12 @@
     var isJishuShejian = window.location.hash === '#jishu-shejian';
     var isJishuPengxian = window.location.hash === '#jishu-pengxian';
     var isFupan = window.location.hash === '#fupan';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan;
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
     document.getElementById('view-quanqiu').hidden = !isQuanqiu;
+    document.getElementById('view-guonei').hidden = !isGuonei;
     document.getElementById('view-gushi').hidden = !isGushi;
     document.getElementById('view-qihuo').hidden = !isQihuo;
     document.getElementById('view-shijian').hidden = !isShijian;
@@ -8535,7 +8567,7 @@
     document.getElementById('view-jishu-shejian').hidden = !isJishuShejian;
     document.getElementById('view-jishu-pengxian').hidden = !isJishuPengxian;
     document.getElementById('view-fupan').hidden = !isFupan;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan) { window.scrollTo(0, 0); }
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
