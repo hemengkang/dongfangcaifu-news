@@ -288,7 +288,8 @@
       <a class="plain-link" href="#shijian">2027年重大事件</a><br>
       <a class="plain-link" href="#zhangting">A股涨停板分析</a><br>
       <a class="plain-link" href="#jishu">技术选股</a><br>
-      <a class="plain-link" href="#fupan">当日复盘</a>
+      <a class="plain-link" href="#fupan">当日复盘</a><br>
+      <a class="plain-link" href="#kangnong">康浓自选</a>
     </main>
   </div>
 
@@ -8857,6 +8858,39 @@
     </main>
   </div>
   <!--fupan结束-->
+  <div id="view-kangnong" hidden data-enc="1">
+    <main class="yaowen">
+      <a class="back-link" href="#">‹ 返回</a>
+      <h1>康浓自选</h1>
+      <div id="pwbox-viewkangnong" style="max-width:420px;margin:24px auto;text-align:center">
+        <p>这一栏已加密，请输入密码</p>
+        <input id="pwin-viewkangnong" type="password" inputmode="numeric" placeholder="请输入密码" style="width:100%;box-sizing:border-box;padding:12px;font-size:18px;border:1px solid #ccc;border-radius:8px;text-align:center">
+        <button id="pwbtn-viewkangnong" style="margin-top:12px;width:100%;padding:12px;font-size:17px;border:0;border-radius:8px;background:#0a1e3c;color:#fff">打开</button>
+        <p id="pwerr-viewkangnong" style="color:#c00;min-height:20px;font-size:14px"></p>
+      </div>
+      <div id="pwcontent-viewkangnong"></div>
+    </main>
+    <script>
+    (function(){
+      var ENC={"salt":"BeTmQkysxypMsgliTn8xyQ==","iv":"Q1Nywx0vOjACcLSY","data":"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"};
+      function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+      async function unlock(){
+        var pw=document.getElementById('pwin-viewkangnong').value;
+        var err=document.getElementById('pwerr-viewkangnong');
+        try{
+          var km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+          var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(ENC.salt),iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+          var buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.iv)},key,b64(ENC.data));
+          document.getElementById('pwcontent-viewkangnong').innerHTML=new TextDecoder().decode(buf);
+          document.getElementById('pwbox-viewkangnong').style.display='none';
+        }catch(e){err.textContent='密码不对，再试一次'}
+      }
+      document.getElementById('pwbtn-viewkangnong').addEventListener('click',unlock);
+      document.getElementById('pwin-viewkangnong').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+    })();
+    </script>
+  </div>
+
 
   <script>
   function render(){
@@ -8890,7 +8924,8 @@
     var isJishuShejian = window.location.hash === '#jishu-shejian';
     var isJishuPengxian = window.location.hash === '#jishu-pengxian';
     var isFupan = window.location.hash === '#fupan';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan;
+    var isKangnong = window.location.hash === '#kangnong';
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan || isKangnong;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -8921,7 +8956,8 @@
     document.getElementById('view-jishu-shejian').hidden = !isJishuShejian;
     document.getElementById('view-jishu-pengxian').hidden = !isJishuPengxian;
     document.getElementById('view-fupan').hidden = !isFupan;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan) { window.scrollTo(0, 0); }
+    document.getElementById('view-kangnong').hidden = !isKangnong;
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan || isKangnong) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
