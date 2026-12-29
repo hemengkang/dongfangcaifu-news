@@ -9625,6 +9625,9 @@
       <!--pengxian-entry开始-->
       <div style="margin-top:22px;display:flex;align-items:baseline;line-height:1.35"><a class="plain-link" href="#jishu-pengxian" style="flex:0 0 9em;white-space:nowrap">四，碰线法</a><span class="plain-link"><span style="white-space:nowrap">二六三 002467</span>、<span style="white-space:nowrap">天创股份 603608</span></span></div>
       <!--pengxian-entry结束-->
+<!--otherfa-entry开始-->
+      <div style="margin-top:22px"><a class="plain-link" href="#jishu-otherfa">五，其他法</a></div>
+      <!--otherfa-entry结束-->
     </main>
   </div>
   <!-- /view-jishu -->
@@ -9672,6 +9675,17 @@
     </main>
   </div>
   <!-- /view-jishu-pengxian -->
+
+  <div id="view-jishu-otherfa" hidden>
+    <main class="yaowen">
+      <a class="back-link" href="#jishu">‹ 返回</a>
+      <h1>其他法</h1>
+<!--otherfa开始-->
+      <p class="gzh-empty">暂无</p>
+      <!--otherfa结束-->
+    </main>
+  </div>
+  <!-- /view-jishu-otherfa -->
 
   <!-- 对子底选股页（原技术选股页内容） -->
   <div id="view-jishu-duizidi" hidden>
@@ -9990,9 +10004,10 @@
     var isJishuDuiliang = window.location.hash === '#jishu-duiliang';
     var isJishuShejian = window.location.hash === '#jishu-shejian';
     var isJishuPengxian = window.location.hash === '#jishu-pengxian';
+    var isJishuOtherfa = window.location.hash === '#jishu-otherfa';
     var isFupan = window.location.hash === '#fupan';
     var isKangnong = window.location.hash === '#kangnong';
-    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan || isKangnong;
+    document.getElementById('view-home').hidden = isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isJishuOtherfa || isFupan || isKangnong;
     document.getElementById('view-yaowen').hidden = !isYaowen;
     document.getElementById('view-yaowen-today').hidden = !isYaowenToday;
     document.getElementById('view-yaowen-month').hidden = !isYaowenMonth;
@@ -10022,9 +10037,10 @@
     document.getElementById('view-jishu-duiliang').hidden = !isJishuDuiliang;
     document.getElementById('view-jishu-shejian').hidden = !isJishuShejian;
     document.getElementById('view-jishu-pengxian').hidden = !isJishuPengxian;
+    document.getElementById('view-jishu-otherfa').hidden = !isJishuOtherfa;
     document.getElementById('view-fupan').hidden = !isFupan;
     document.getElementById('view-kangnong').hidden = !isKangnong;
-    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isFupan || isKangnong) { window.scrollTo(0, 0); }
+    if (isYaowen || isYaowenToday || isYaowenMonth || isQuanqiu || isGuonei || isGushi || isQihuo || isShijian || isZhangting || isGongzhonghao || isGzhDaofeng || isGzhAigujun || isGzhXuxiaoming || isGzhJianfang || isGzhMeisen || isGzhMaobidao || isGzhFupange || isGzhChenxiaoqun || isGzhHuaerjiejianwen || isGzhCaijingzaocan || isGzhNiutanqin || isGzhQuanshangzhongguo || isGzhZhanhao || isGzhShuipimore || isJishu || isJishuDuizidi || isJishuDuiliang || isJishuShejian || isJishuPengxian || isJishuOtherfa || isFupan || isKangnong) { window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', render);
   render();
